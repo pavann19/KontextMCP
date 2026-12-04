@@ -6,6 +6,18 @@ This repository is a local engineering demo. Independent legal accuracy, general
 
 ## Reliability update — 4 December 2026
 
+**Latest native validation: 252 passed, zero failures and zero skips.** Source inputs were unchanged during the test run. [Evidence index](artifacts/improvements/20261204/manifest.json), [test output](artifacts/improvements/20261204/complete-test-output.txt).
+
+| Measured check | Before | After |
+| --- | --- | --- |
+| Complete redaction of repeated obfuscated emails | 1/19 cases | **19/19 cases** |
+| Unauthorized internal-assessment disclosure | 2 affected fixture identities | **0**; all four authorized reads preserved |
+| Encoded instructions detected in retrieved documents | 1/6 fixtures | **6/6 fixtures**; four benign controls unchanged |
+| BM25 median batch time on the curated corpus | 30.34 ms | **14.71 ms — 2.06× faster**, identical rankings and scores |
+| Stale vector hits after a corpus shrinks / becomes empty | 2 / 3 | **0 / 0** |
+
+The BM25 comparison uses 56 chunks and 225 queries per round across five alternating-order rounds, with indexing excluded. It measures the local retrieval component, not API latency or service capacity. Source fidelity remains **211/211 excerpt answers**, and expected-article relevance remains **84.9% across 225 fixed questions**. Fresh advisory scans found no known findings in the app, SDK and bootstrap locks (91, 29 and 4 packages). [Before](artifacts/improvements/20261204/before.json), [after](artifacts/improvements/20261204/after.json), [authorization matrix](artifacts/improvements/20261204/assessment-visibility.json), [advisory results](artifacts/improvements/20261204/advisory-summary.json).
+
 Fixed complete-span PII redaction, cross-call pseudonym collisions, encoded instructions in retrieved documents, stale vector results after corpus replacement, cross-department assessment disclosure, malformed RPC values and environment-name bypasses. Trace reads now stop after enough owner-matching records instead of loading the whole history. Public registry access no longer grants internal assessment access; a withheld assessment count is `null`, with `assessments_visible=false`.
 
 The dated [improvement report](docs/improvements-2026-12-04.md) records controlled before/after measurements and regression results. Earlier artifacts below remain historical snapshots. The latest local Docker preflight is blocked because its engine endpoint is unavailable; November's container results do not validate these December changes. The initial publication's [hosted workflow passed](https://github.com/pavann19/KontextMCP/actions/runs/42503244610); that run covers commit `cbbbbe9`, not this update.
