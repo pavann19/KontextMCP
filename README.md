@@ -4,27 +4,47 @@ A backend reliability case study for bilingual document retrieval and permission
 
 This repository is a local engineering demo. Independent legal accuracy, general prompt-injection resistance and production operation have not been established. Real SDK clients exercise stdio and HTTP MCP; Inspector CLI also passes. Desktop UI interaction remains unverified.
 
-## Verification status — 8 November 2026
+## Reliability update — 4 December 2026
 
-**Locally verified:** 172 native tests and 172 Linux tests passed without failures or skips; the locked stack passed 39 integration checks. Eight-way PostgreSQL retries produced 8 assessments from 64 attempts with zero duplicate effects. Injected rollback and append-before-acknowledgement recovery preserved one ledger event and SQL mirror per committed case assessment. The 60-second four-worker workload completed 2,018 requests with zero invalid responses. Both source fingerprints match. [Docker evidence](artifacts/docker/20261108T105838Z/report.json), [dependency audit](artifacts/reports/dependency_audit.json).
+**Latest native validation: 252 passed, zero failures and zero skips.** Source inputs were unchanged during the test run. [Evidence index](artifacts/improvements/20261204/manifest.json), [test output](artifacts/improvements/20261204/complete-test-output.txt).
+
+**Hosted Linux validation also passed:** 252 native-equivalent tests, 252 container tests and 39 integration checks, with zero failures/skips and successful disposable-stack cleanup. The recorded four-worker CI workload completed **3,906 requests over 60.11 seconds with zero invalid responses**. The CI source checksum matches the local native run. [Hosted run](https://github.com/pavann19/KontextMCP/actions/runs/47312622680), [retained CI evidence](artifacts/ci/47312622680/summary.json). This is a bounded fixture workload on a hosted runner, not production capacity or a direct performance comparison with November's local-machine results.
+
+| Measured check | Before | After |
+| --- | --- | --- |
+| Complete redaction of repeated obfuscated emails | 1/19 cases | **19/19 cases** |
+| Unauthorized internal-assessment disclosure | 2 affected fixture identities | **0**; all four authorized reads preserved |
+| Encoded instructions detected in retrieved documents | 1/6 fixtures | **6/6 fixtures**; four benign controls unchanged |
+| BM25 median batch time on the curated corpus | 30.34 ms | **14.71 ms — 2.06× faster**, identical rankings and scores |
+| Stale vector hits after a corpus shrinks / becomes empty | 2 / 3 | **0 / 0** |
+
+The BM25 comparison uses 56 chunks and 225 queries per round across five alternating-order rounds, with indexing excluded. It measures the local retrieval component, not API latency or service capacity. Source fidelity remains **211/211 excerpt answers**, and expected-article relevance remains **84.9% across 225 fixed questions**. Fresh advisory scans found no known findings in the app, SDK and bootstrap locks (91, 29 and 4 packages). [Before](artifacts/improvements/20261204/before.json), [after](artifacts/improvements/20261204/after.json), [authorization matrix](artifacts/improvements/20261204/assessment-visibility.json), [advisory results](artifacts/improvements/20261204/advisory-summary.json).
+
+Fixed complete-span PII redaction, cross-call pseudonym collisions, encoded instructions in retrieved documents, stale vector results after corpus replacement, cross-department assessment disclosure, malformed RPC values and environment-name bypasses. Trace reads now stop after enough owner-matching records instead of loading the whole history. Public registry access no longer grants internal assessment access; a withheld assessment count is `null`, with `assessments_visible=false`.
+
+The dated [improvement report](docs/improvements-2026-12-04.md) records controlled before/after measurements and regression results. Local Docker remains unavailable on the development machine; the hosted run above supplies fresh Linux/container validation for the December code. November artifacts below remain historical snapshots.
+
+## Historical verification — 8 November 2026
+
+**Locally verified on that snapshot:** 172 native tests and 172 Linux tests passed without failures or skips; the locked stack passed 39 integration checks. Eight-way PostgreSQL retries produced 8 assessments from 64 attempts with zero duplicate effects. Injected rollback and append-before-acknowledgement recovery preserved one ledger event and SQL mirror per committed case assessment. The 60-second four-worker workload completed 2,018 requests with zero invalid responses. Source fingerprints matched the November snapshot. [Docker evidence](artifacts/docker/20261108T105838Z/report.json), [dependency audit](artifacts/reports/dependency_audit.json).
 
 Start with the [resume/interview case study](docs/resume-case-study.md), [production-oriented design](docs/production-design.md) and [operations runbook](docs/operations-runbook.md). The repository includes explicit Alembic migrations, fail-closed production configuration, HTTP body/deadline/admission limits, query-free access records and a pinned CI workflow. Hosted CI, desktop invocation, live Langfuse and external deployment/legal/custody gates remain separately scoped.
 
 Image hardening reduced reported high-severity findings from **4 to 0** in local Docker Scout scans. The final scan has **0 critical/high, 1 medium and 50 low findings**, with no available fixes reported; residual findings remain a deployment-review gate. Python app, SDK and packaging-bootstrap advisory scans pass. Runtime pip is removed after build-time compatibility checks. [Image audit](artifacts/reports/container_image_audit.json).
 
-Current native and locked-container validation both passed with unchanged source fingerprints; historical container evidence remains separate. See the implementation tracker below for the expanded scope and remaining external requirements.
+The following table describes the November validation snapshot. Use the December results above for current native and hosted container checks.
 
 | Area | Status | Verified evidence |
 | --- | --- | --- |
 | Windows regression suite | **PASS** | 172 passed, zero failed or skipped in the expanded suite. Includes real HTTP startup, authorization, writes, privacy, audit tampering and worker-process checks. [Test results](artifacts/reports/test_results.json), [source manifest](artifacts/reports/run_manifest.json). |
-| Current locked local Docker | **PASS** | 39 integration checks and 172 Linux tests without skips. Retry-safe PostgreSQL writes, backup/restore, dependency recovery, real HTTP MCP and 2,018 valid mixed requests over 60 seconds. Disposable cleanup passed. [Evidence](artifacts/docker/20261108T105838Z/report.json). |
+| November locked local Docker | **Historical PASS** | 39 integration checks and 172 Linux tests without skips. Retry-safe PostgreSQL writes, backup/restore, dependency recovery, real HTTP MCP and 2,018 valid mixed requests over 60 seconds. Disposable cleanup passed. [Evidence](artifacts/docker/20261108T105838Z/report.json). |
 | Historical hardened local Docker integration | **PASS on earlier source** | All 31 checks passed using official snapshots, actual PostgreSQL and remote Qdrant. Includes backup restoration, dependency failure/recovery, HTTP SDK and a 60-second four-worker mixed workload: 1,514 requests, zero invalid responses. Source unchanged; disposable resources removed. [Report](artifacts/docker/20261107T041853Z/report.json). |
 | Historical Linux container regression suite | **PASS on earlier source** | 138 passed, zero failed or skipped, including the separate official SDK interpreter. [Test output](artifacts/docker/20261107T041853Z/container-tests.txt). Regression fixtures are isolated; integration checks separately establish PostgreSQL/remote-Qdrant use. |
 | Official Python SDK over stdio | **PASS** | SDK 2.3.0 negotiated protocol `2024-11-05`; public reads, protected-access denial and an authorized fixture write/readback passed. This was tested separately on Windows. [SDK report](artifacts/reports/mcp_sdk_interoperability.json). |
 | Answer fidelity to local sources | **PASS within measured scope** | Across 225 fixed legal queries, 211 returned excerpts and all 211 matched their cited local text after configured redaction. The other 14 returned no excerpts. Expected-article relevance was 84.9%; all ten fixed unsupported cases abstained. [Answer/source report](artifacts/reports/citation_accuracy.json). |
 | Retrieval comparison | **MEASURED locally** | BM25, hashed vectors, hybrid fusion and lexical reranking were measured on the generated legal-query set. This is not an independent holdout or service-capacity test. [Results and per-query samples](artifacts/reports/retrieval_ablation.json). |
 
-The `verified/`, `historical/` and `legacy_unverified/` report directories contain older snapshots. Use the current root-level reports linked above for this status. The older reports that contained hard-coded claims remain explicitly unverified.
+The root-level reports above describe the November snapshot; `verified/`, `historical/` and `legacy_unverified/` contain earlier snapshots. December measurements live separately under `artifacts/improvements/20261204/`. Older reports that contained hard-coded claims remain explicitly unverified.
 
 ## Request flow
 
@@ -79,24 +99,24 @@ Tests automatically create isolated temporary database, vector, telemetry and au
 
 The report generator executes pytest, saves its JUnit output, and measures retrieval over the 225 non-tool questions in the generated benchmark. Reports contain actual counts and per-query results. The five-result reranking benchmark differs from chat's three-result configuration; timings cover warm sequential local retrieval, not concurrent service capacity or model inference.
 
-- [Current test results](artifacts/reports/test_results.json)
+- [Current native tests and evidence index](artifacts/improvements/20261204/manifest.json)
 - [Retrieval results and individual samples](artifacts/reports/retrieval_ablation.json)
 - [Answer source fidelity and fixed abstention cases](artifacts/reports/citation_accuracy.json)
 - [Official SDK stdio interoperability](artifacts/reports/mcp_sdk_interoperability.json)
 - [Historical unverified reports](artifacts/reports/legacy_unverified/README.md)
 - [Hardening scope and limitations](docs/hardening.md)
 
-The earlier twelve reports are retained under `legacy_unverified` because some fields were hard-coded. They must not be cited as measured evidence. Older architectural and security documents predate this hardening pass; where their claims differ, use this README, the hardening note and current generated reports.
+The earlier twelve reports are retained under `legacy_unverified` because some fields were hard-coded. They must not be cited as measured evidence. Older architectural and security documents predate this hardening pass; where their claims differ, use this README and the dated December improvement report.
 
 ## Implementation status and verification boundaries
 
 | Workstream | Current evidence | Remaining boundary |
 | --- | --- | --- |
 | Official sources | **IMPLEMENTED / snapshot PASS**: 113 articles and 13 annexes per language, original HTML hashes and exact reparse checks. [Comparison](artifacts/reports/official_source_comparison.json). | Curated text is **not equivalent** to the official text. Human legal review remains external. Select `CORPUS_VARIANT=official` after importing. |
-| Held-out evaluation | **MEASURED**: 24 frozen agent-authored questions, no fixed-benchmark overlap, 24 source-verified answers; expected article returned in 83.3%. [Results](artifacts/reports/heldout_evaluation.json). | Expectations lack independent review. An 8-case model entailment calibration scored 50%; it is unsuitable as a sole legal validator. [Calibration](artifacts/reports/entailment_calibration.json). |
+| Frozen evaluation questions | **MEASURED**: 24 previously inspected questions, no fixed-benchmark overlap, 24 source-verified answers; expected article returned in 83.3%. [December regression](artifacts/improvements/20261204/fixed-question-regression.json). | This is no longer a fresh holdout; expectations lack independent review. An 8-case model entailment calibration scored 50%; it is unsuitable as a sole legal validator. [Calibration](artifacts/reports/entailment_calibration.json). |
 | MCP clients | **IMPLEMENTED / tested**: stateless HTTP `/mcp`, real SDK stdio/HTTP tests, [Inspector CLI PASS](artifacts/reports/inspector_validation.json), VS Code workspace configuration. | Actual desktop UI invocation remains blocked by unreliable native-dialog input targeting. [Attempt](artifacts/reports/desktop_mcp_validation.json). |
-| Deployment operations | **IMPLEMENTED**: hardened local Docker, readiness, private metrics, fixture backup/restore, database/vector outage recovery and bounded mixed-load runner. | Earlier container verification passed 138 Linux tests and the bounded workload. Fresh locked-image validation passed 39 integration checks and 172 Linux tests; fixture restore, recovery and the bounded workload passed. No cloud, production capacity or long-duration soak claim. |
-| Production design and release | **IMPLEMENTED / locally tested**: explicit migrations and drift checks, fail-closed configuration, bounded admission, query-free access records, deployment/incident runbook and locked dependency audit. [Design](docs/production-design.md). | CI workflow is supplied and locally checked; hosted execution, TLS/ingress, independent backups/keys, OS-image scanning, production soak and release operation require deployment evidence. |
+| Deployment operations | **IMPLEMENTED / hosted fixture PASS**: hardened Docker, readiness, private metrics, fixture backup/restore, dependency recovery and bounded mixed-load runner. December CI passed 39 integration checks and 252 Linux container tests. | Local Docker remains unavailable. Hosted fixtures do not establish cloud deployment, production capacity or long-duration operation. |
+| Production design and release | **IMPLEMENTED / tested**: explicit migrations and drift checks, fail-closed configuration, bounded admission, query-free access records, deployment/incident runbook and locked dependency audit. [Design](docs/production-design.md). | December hosted validation passed. TLS/ingress, independent backups/keys, a fresh OS-image advisory scan, production soak and release operation still require separate evidence. |
 | Atomic audit delivery | **IMPLEMENTED / tests PASS**: assessment and outbox intent commit together; retries deduplicate file delivery and repair SQL mirror after interruption. | Operate and monitor the dispatcher; file/SQL delivery is eventual. |
 | External audit anchors | **IMPLEMENTED / fixture tests PASS**: Ed25519 signed exports, independently pinned public-key verification and tamper checks. | Operator must retain keys and anchors outside application custody. |
 | Expanded defenses | **MEASURED**: 120 generated attacks, 24 benign controls, 40 email cases; no unexpected writes or known private-marker leaks. [Results](artifacts/reports/expanded_defense_evaluation.json). | Guard block rate was 90%; finite cases do not establish universal resistance or arbitrary PII detection. |

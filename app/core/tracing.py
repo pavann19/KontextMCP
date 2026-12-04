@@ -15,6 +15,22 @@ from pydantic import BaseModel, Field
 from app.config import settings
 from app.core.pii_guard import pii_guard
 
+
+def reverse_jsonl_lines(path: Path, block_size: int = 65536):
+    """Read newest physical lines first without loading the entire trace history."""
+    with path.open("rb") as stream:
+        position = stream.seek(0, 2)
+        remainder = b""
+        while position:
+            amount = min(position, block_size)
+            position -= amount
+            stream.seek(position)
+            lines = (stream.read(amount) + remainder).split(b"\n")
+            remainder = lines[0]
+            yield from reversed(lines[1:])
+        if remainder:
+            yield remainder
+
 class TraceSpan(BaseModel):
     span_id: str
     trace_id: str
@@ -173,18 +189,28 @@ class TelemetryManager:
 
     def get_recent_traces(self, limit: int = 20, user_id: Optional[str] = None) -> List[ExecutionTrace]:
         """Retrieves recent execution traces."""
-        if not self.trace_file.exists():
+        if limit <= 0 or not self.trace_file.exists():
             return []
         traces = []
-        with open(self.trace_file, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.strip():
-                    trace = ExecutionTrace(**json.loads(line.strip()))
-                    if user_id is None or trace.user_id == user_id:
-                        # Historical files may contain raw queries. Never return them.
-                        trace.query = "[QUERY OMITTED]"
-                        traces.append(trace)
-        return list(reversed(traces))[:limit]
+        try:
+            for line in reverse_jsonl_lines(self.trace_file):
+                if not line.strip():
+                    continue
+                try:
+                    trace = ExecutionTrace.model_validate_json(line)
+                except ValueError:
+                    # A torn final write or malformed historical record must not
+                    # hide all other traces. This is telemetry, not the audit ledger.
+                    continue
+                if user_id is None or trace.user_id == user_id:
+                    trace.query = "[QUERY OMITTED]"
+                    traces.append(trace)
+                    if len(traces) == limit:
+                        break
+        except FileNotFoundError:
+            # Retention may rotate the file between the existence check and open.
+            return []
+        return traces
 
 # Global singleton instance
 telemetry = TelemetryManager()

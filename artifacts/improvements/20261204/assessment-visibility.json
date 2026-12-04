@@ -1,0 +1,100 @@
+{
+  "before": {
+    "cases": 6,
+    "unauthorized_disclosure_cases": 2,
+    "authorized_read_cases_passed": 4,
+    "results": [
+      {
+        "role": "public_viewer",
+        "department": "public",
+        "authorized": false,
+        "details_exposed": false,
+        "count_exposed": true
+      },
+      {
+        "role": "developer",
+        "department": "engineering",
+        "authorized": false,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "developer",
+        "department": "customer_service",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "auditor",
+        "department": "audit",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "compliance_officer",
+        "department": "legal",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "admin",
+        "department": "operations",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      }
+    ]
+  },
+  "after": {
+    "cases": 6,
+    "unauthorized_disclosure_cases": 0,
+    "authorized_read_cases_passed": 4,
+    "results": [
+      {
+        "role": "public_viewer",
+        "department": "public",
+        "authorized": false,
+        "details_exposed": false,
+        "count_exposed": false
+      },
+      {
+        "role": "developer",
+        "department": "engineering",
+        "authorized": false,
+        "details_exposed": false,
+        "count_exposed": false
+      },
+      {
+        "role": "developer",
+        "department": "customer_service",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "auditor",
+        "department": "audit",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "compliance_officer",
+        "department": "legal",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      },
+      {
+        "role": "admin",
+        "department": "operations",
+        "authorized": true,
+        "details_exposed": true,
+        "count_exposed": true
+      }
+    ]
+  }
+}

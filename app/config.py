@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from typing import List, Optional, Dict, Literal
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
     
     # Environment
-    ENVIRONMENT: str = "development"
+    ENVIRONMENT: Literal["development", "test", "production"] = "development"
     DEBUG: bool = True
     HOST: str = "127.0.0.1"
     PORT: int = 8000
@@ -74,6 +74,8 @@ class Settings(BaseSettings):
 
     def validate_runtime(self):
         """Fail before serving requests when production safeguards are incomplete."""
+        if self.ENVIRONMENT not in {"development", "test", "production"}:
+            raise RuntimeError("Unknown environment; expected development, test or production.")
         if self.ENVIRONMENT != "production":
             return
         errors = []
@@ -103,9 +105,7 @@ class Settings(BaseSettings):
         if errors:
             raise RuntimeError("Unsafe production configuration: " + "; ".join(errors))
     
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()
 

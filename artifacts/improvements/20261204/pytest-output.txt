@@ -1,0 +1,38 @@
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+...................F........                                             [100%]
+================================== FAILURES ===================================
+___________ test_timeout_does_not_wait_for_inherited_output_handle ____________
+
+    def test_timeout_does_not_wait_for_inherited_output_handle():
+        child = "import time; time.sleep(3)"
+        parent = (
+            "import subprocess,sys,time; "
+            f"subprocess.Popen([sys.executable, '-c', {child!r}]); "
+            "print('started',flush=True); time.sleep(20)"
+        )
+        start = time.monotonic()
+        result = run_bounded([sys.executable, "-c", parent], timeout=1)
+        assert time.monotonic() - start < 2.8
+        assert result.returncode == 124
+>       assert "started" in result.stdout
+E       assert 'started' in ''
+E        +  where '' = CompletedProcess(args=['D:\\KontextMCP\\.venv\\Scripts\\python.exe', '-c', "import subprocess,sys,time; subprocess.Pop... time.sleep(20)"], returncode=124, stdout='', stderr='\nCommand timed out after 1s; only the CLI process was stopped.').stdout
+
+tests\test_process_runner.py:18: AssertionError
+============================== warnings summary ===============================
+C:\Users\Gannoju Pavan\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\_internal\_config.py:291
+  C:\Users\Gannoju Pavan\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\_internal\_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/agent/test_graph_failure_recovery.py: 8 warnings
+tests/audit/test_outbox_delivery.py: 8 warnings
+tests/audit/test_write_idempotency.py: 12 warnings
+tests/security/test_hardening_http.py: 4 warnings
+  C:\Users\Gannoju Pavan\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py:3596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_process_runner.py::test_timeout_does_not_wait_for_inherited_output_handle
+1 failed, 171 passed, 33 warnings in 113.95s (0:01:53)

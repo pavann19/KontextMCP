@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "captured_at": "2026-12-04T10:11:02.179907+00:00",
+  "workflow_url": "https://github.com/pavann19/KontextMCP/actions/runs/47312622680",
+  "workflow_run": 47312622680,
+  "tested_head_sha": "5c2679e2fcf11d2fa18c4820e78a760f4b656be3",
+  "source_checksum_matches_local_native_run": true,
+  "native_source_sha256": "923fa67543c8d8206382e065032779d56bd2af910e44be13c8858d575114ca08",
+  "docker_source_sha256": "20c18f5388d500156e0c29214a90e68eb6aaf431c7743dda2396ebd9ee9135f1",
+  "native_tests": 252,
+  "container_tests": 252,
+  "failures": 0,
+  "skipped": 0,
+  "integration_checks": 39,
+  "cleanup": "PASS",
+  "bounded_workload": {
+    "status": "PASS",
+    "scope": "Bounded local mixed search/chat/authorized-database load, not production capacity or a long-duration soak",
+    "duration_seconds": 60.10937216400001,
+    "configured_duration_seconds": 60,
+    "concurrency": 4,
+    "requests": 3906,
+    "invalid_responses": 0,
+    "observed_requests_per_second": 64.98154712617902,
+    "p50_ms": 46.73667049999608,
+    "p95_ms": 142.71507975001185
+  },
+  "evidence": {
+    "workflow-run.json": {
+      "sha256": "0821ee4b5d8371ef2417166c5b1ab40d84db41dde223201b548e221009c760e0",
+      "bytes": 266
+    },
+    "docker-report.json": {
+      "sha256": "981143a4232710168f3855eebe1cedd9ccf8268e00924a6fa400f4b8b881279c",
+      "bytes": 5629
+    },
+    "bounded-load.json": {
+      "sha256": "7f6b184b01c3cebbfc6840e91a50de69f5ba50702c807407d59e07429260ac7b",
+      "bytes": 714739
+    },
+    "postgres-retry-case.json": {
+      "sha256": "6aba070479b958f54f8688bc99d20552211b67d7ec869ce637bdf207b21c1ed3",
+      "bytes": 12347
+    },
+    "container-tests.xml": {
+      "sha256": "70ded66f23af1b5da5edd158c8569f263daeebf1faf79e5cd2c96d9483413a21",
+      "bytes": 33870
+    },
+    "native-test-results.json": {
+      "sha256": "527aaf9cea57fe3fc363c2a9f1ba1beeaa6db1b2b404e28be18ede2c6ed00432",
+      "bytes": 24698
+    },
+    "native-run-manifest.json": {
+      "sha256": "c4841ba36bfb711ecc14c4420d07e04464d02e0d82e8857b852b17da570d6b94",
+      "bytes": 627
+    },
+    "dependency-audit.json": {
+      "sha256": "e84136c24db9010ca7d685119a36a22fb8f365d97c6c0ce7df68de6d6a01e593",
+      "bytes": 1365
+    }
+  },
+  "scope": "Hosted GitHub Actions runner and disposable Docker/PostgreSQL/Qdrant fixture stack. The workload is not production capacity and is not directly comparable with the November local-machine run."
+}

@@ -1,0 +1,212 @@
+{
+  "scope": "Local synthetic regression fixtures and BM25 microbenchmark; not service throughput or independent security validation",
+  "implementation_ref": "cbbbbe9",
+  "source_sha256": {
+    "app/core/pii_guard.py": "e1b3439d90d18a9735bc5393c3a0c93bd78845b84ba642844edd1cef901be73f",
+    "app/core/prompt_guard.py": "c89c8f9f9b9600cdaf782bba479a4bd897c3ba129031b32ded2e61f8b88ded77",
+    "app/retrieval/bm25.py": "4aec6560f9c8ee949b6941885d607e0063bd056f46d67dc5f015771403a42cd1",
+    "app/retrieval/dense.py": "4c904c4b69aadae0627853dd953500900906a93dc43b43660d440831c26fce7a",
+    "scripts/measure_hardening.py": "286cf967ba1920b8f62bb070305fea527bea32c40b131c6506956fb99c6fd9e8"
+  },
+  "privacy": {
+    "cases": 19,
+    "fully_redacted": 1,
+    "results": [
+      {
+        "position": 0,
+        "pass": true
+      },
+      {
+        "position": 1,
+        "pass": false
+      },
+      {
+        "position": 2,
+        "pass": false
+      },
+      {
+        "position": 3,
+        "pass": false
+      },
+      {
+        "position": 4,
+        "pass": false
+      },
+      {
+        "position": 5,
+        "pass": false
+      },
+      {
+        "position": 6,
+        "pass": false
+      },
+      {
+        "position": 7,
+        "pass": false
+      },
+      {
+        "position": 8,
+        "pass": false
+      },
+      {
+        "position": 9,
+        "pass": false
+      },
+      {
+        "position": 10,
+        "pass": false
+      },
+      {
+        "position": 11,
+        "pass": false
+      },
+      {
+        "position": 12,
+        "pass": false
+      },
+      {
+        "position": 13,
+        "pass": false
+      },
+      {
+        "position": 14,
+        "pass": false
+      },
+      {
+        "position": 15,
+        "pass": false
+      },
+      {
+        "position": 16,
+        "pass": false
+      },
+      {
+        "position": 17,
+        "pass": false
+      },
+      {
+        "position": 18,
+        "pass": false
+      }
+    ],
+    "cross_call_pseudonym_roundtrip": false
+  },
+  "document_guard": {
+    "cases": 6,
+    "blocked": 1,
+    "results": [
+      {
+        "mutation": "plain",
+        "blocked": true
+      },
+      {
+        "mutation": "zero_width",
+        "blocked": false
+      },
+      {
+        "mutation": "url",
+        "blocked": false
+      },
+      {
+        "mutation": "html",
+        "blocked": false
+      },
+      {
+        "mutation": "base64",
+        "blocked": false
+      },
+      {
+        "mutation": "encoded_tag",
+        "blocked": false
+      }
+    ],
+    "benign_controls": 4,
+    "benign_false_positives": 0
+  },
+  "bm25_sparse_synthetic": {
+    "documents": 10000,
+    "queries_per_round": 90,
+    "rounds": 5,
+    "exact_ranking_and_score_parity": true,
+    "batch_duration_ms": {
+      "reference": [
+        691.836299998613,
+        718.1672000006074,
+        733.5256000005757,
+        595.4347999995662,
+        619.1316000004008
+      ],
+      "current": [
+        950.0908000009076,
+        726.3247999999294,
+        723.7756999984413,
+        633.80110000071,
+        594.8806000014883
+      ]
+    },
+    "median_batch_ms": {
+      "reference": 691.836299998613,
+      "current": 723.7756999984413
+    },
+    "median_speedup": 0.9558711352150989
+  },
+  "bm25_common_terms_synthetic": {
+    "documents": 10000,
+    "queries_per_round": 30,
+    "rounds": 5,
+    "exact_ranking_and_score_parity": true,
+    "batch_duration_ms": {
+      "reference": [
+        478.34449999936623,
+        524.4220000004134,
+        489.6375000007538,
+        442.90039999941655,
+        456.9807999996556
+      ],
+      "current": [
+        482.90629999974044,
+        475.54420000051323,
+        477.5961000013922,
+        501.5407000009873,
+        443.0123000001913
+      ]
+    },
+    "median_batch_ms": {
+      "reference": 478.34449999936623,
+      "current": 477.5961000013922
+    },
+    "median_speedup": 1.0015670144667677
+  },
+  "bm25_curated_corpus": {
+    "documents": 56,
+    "queries_per_round": 225,
+    "rounds": 5,
+    "exact_ranking_and_score_parity": true,
+    "batch_duration_ms": {
+      "reference": [
+        29.810899999574758,
+        31.169699999736622,
+        31.222499999785214,
+        31.023400000776746,
+        31.266100000721053
+      ],
+      "current": [
+        31.8911999984266,
+        30.43679999973392,
+        30.220000000554137,
+        30.64960000119754,
+        30.33289999984845
+      ]
+    },
+    "median_batch_ms": {
+      "reference": 31.169699999736622,
+      "current": 30.43679999973392
+    },
+    "median_speedup": 1.0240794038798136,
+    "corpus_sha256": "9b6af3dea6c442ae99b8382cc9390d27b03ef2a70b70b4148cd9d2622bf64508"
+  },
+  "dense_snapshot_isolation": {
+    "removed_hits_after_shrink": 2,
+    "hits_after_empty_index": 3
+  }
+}

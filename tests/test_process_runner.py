@@ -5,15 +5,15 @@ from scripts.process_runner import run_bounded
 
 
 def test_timeout_does_not_wait_for_inherited_output_handle():
-    child = "import time; time.sleep(3)"
+    child = "import time; time.sleep(8)"
     parent = (
         "import subprocess,sys,time; "
-        f"subprocess.Popen([sys.executable, '-c', {child!r}]); "
+        f"subprocess.Popen([sys.executable, '-S', '-c', {child!r}]); "
         "print('started',flush=True); time.sleep(20)"
     )
     start = time.monotonic()
-    result = run_bounded([sys.executable, "-c", parent], timeout=1)
-    assert time.monotonic() - start < 2.8
+    result = run_bounded([sys.executable, "-S", "-c", parent], timeout=3)
+    assert time.monotonic() - start < 5.5
     assert result.returncode == 124
     assert "started" in result.stdout
     assert "only the CLI process" in result.stderr

@@ -40,7 +40,7 @@ class SearchResponse(BaseModel):
 
 @router.get("", response_model=SearchResponse)
 def search_provisions(
-    q: str = Query(..., description="Legal search query in English or German"),
+    q: str = Query(..., min_length=1, max_length=16000, description="Legal search query in English or German"),
     method: Literal["bm25", "dense", "hybrid", "reranked"] = Query("hybrid"),
     language: Optional[Literal["en", "de"]] = Query(None),
     top_k: int = Query(5, ge=1, le=20),

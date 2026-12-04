@@ -1,0 +1,468 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-12-04T10:08:06.232209+00:00",
+  "scope": "Disposable local PostgreSQL repository writes and outbox fault injection; not production capacity",
+  "database": "postgresql",
+  "concurrency": 8,
+  "concurrent_retry_attempts": 64,
+  "committed_assessments_from_concurrent_attempts": 8,
+  "duplicate_assessment_effects": 0,
+  "payload_conflicts_rejected": 8,
+  "discarded_acknowledgement": "SIMULATED_CLIENT_OUTCOME_REPLAYED",
+  "rollback_and_retry": "PASS",
+  "append_before_ack_fault": "INJECTED_AND_RECOVERED",
+  "total_case_assessments": 10,
+  "ledger_records_per_assessment": 1,
+  "sql_mirrors_per_assessment": 1,
+  "recovery_seconds": 0.004386364999987791,
+  "attempts": [
+    {
+      "group": 0,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 34.120121000000836
+    },
+    {
+      "group": 0,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 35.73994499998889
+    },
+    {
+      "group": 0,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 36.173036000008096
+    },
+    {
+      "group": 0,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 33.780543999995416
+    },
+    {
+      "group": 0,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 35.25104900000997
+    },
+    {
+      "group": 0,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 35.55841700000428
+    },
+    {
+      "group": 0,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 33.51817300000448
+    },
+    {
+      "group": 0,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9c5c468f00794b04a586eabc3685",
+      "elapsed_ms": 36.570237999995925
+    },
+    {
+      "group": 1,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 14.601975999994465
+    },
+    {
+      "group": 1,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 10.719012000009798
+    },
+    {
+      "group": 1,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 12.593111000001045
+    },
+    {
+      "group": 1,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 14.004495999984101
+    },
+    {
+      "group": 1,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 14.733043999996198
+    },
+    {
+      "group": 1,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 14.03216699998211
+    },
+    {
+      "group": 1,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 11.948751999995011
+    },
+    {
+      "group": 1,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-19ec15494b40444d9f3905adab2c",
+      "elapsed_ms": 12.663873000008152
+    },
+    {
+      "group": 2,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 14.22250199999553
+    },
+    {
+      "group": 2,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 14.929539999997132
+    },
+    {
+      "group": 2,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 14.070935000006557
+    },
+    {
+      "group": 2,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 16.461324000005106
+    },
+    {
+      "group": 2,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 14.108074999995779
+    },
+    {
+      "group": 2,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 14.791412999983322
+    },
+    {
+      "group": 2,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 13.032592000001841
+    },
+    {
+      "group": 2,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ceeec6b97a694b509830b9e01f65",
+      "elapsed_ms": 13.68691100000774
+    },
+    {
+      "group": 3,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 14.648348000008582
+    },
+    {
+      "group": 3,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 12.627812999994603
+    },
+    {
+      "group": 3,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 14.180320999997775
+    },
+    {
+      "group": 3,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 15.08529099999123
+    },
+    {
+      "group": 3,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 14.961373000005551
+    },
+    {
+      "group": 3,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 14.101533999991034
+    },
+    {
+      "group": 3,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 10.88784800001008
+    },
+    {
+      "group": 3,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ed21996d9e8244aab722a5c2dc27",
+      "elapsed_ms": 17.07520799999429
+    },
+    {
+      "group": 4,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 9.56368600000701
+    },
+    {
+      "group": 4,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 10.958632000011903
+    },
+    {
+      "group": 4,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 14.156525000004194
+    },
+    {
+      "group": 4,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 13.53830900001185
+    },
+    {
+      "group": 4,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 12.463405999994848
+    },
+    {
+      "group": 4,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 11.725525999992215
+    },
+    {
+      "group": 4,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 10.834055999993097
+    },
+    {
+      "group": 4,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-ca07169229e84e1fb6e9509ce2c9",
+      "elapsed_ms": 13.22054300001696
+    },
+    {
+      "group": 5,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 12.813217999990911
+    },
+    {
+      "group": 5,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 13.469781999987163
+    },
+    {
+      "group": 5,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 12.649522999993223
+    },
+    {
+      "group": 5,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 13.218501000011429
+    },
+    {
+      "group": 5,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 13.423388999996178
+    },
+    {
+      "group": 5,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 14.55865600001971
+    },
+    {
+      "group": 5,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 14.178778000001557
+    },
+    {
+      "group": 5,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-fcb131ae87c5411eae84865c21b1",
+      "elapsed_ms": 13.071288000020331
+    },
+    {
+      "group": 6,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 19.00932399999533
+    },
+    {
+      "group": 6,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 13.704565000011826
+    },
+    {
+      "group": 6,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 16.8492249999872
+    },
+    {
+      "group": 6,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 13.448106999987886
+    },
+    {
+      "group": 6,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 18.157250999990993
+    },
+    {
+      "group": 6,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 16.961793999996644
+    },
+    {
+      "group": 6,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 15.415810000007468
+    },
+    {
+      "group": 6,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-f82174d5aecf4b368b2e73e8ff37",
+      "elapsed_ms": 17.77785600000925
+    },
+    {
+      "group": 7,
+      "attempt": 0,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 14.974292000005107
+    },
+    {
+      "group": 7,
+      "attempt": 1,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 15.971668000020145
+    },
+    {
+      "group": 7,
+      "attempt": 2,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 14.889350000004242
+    },
+    {
+      "group": 7,
+      "attempt": 3,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 14.035172000006924
+    },
+    {
+      "group": 7,
+      "attempt": 4,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 15.431712999998126
+    },
+    {
+      "group": 7,
+      "attempt": 5,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 11.990965999984837
+    },
+    {
+      "group": 7,
+      "attempt": 6,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 14.350497000009454
+    },
+    {
+      "group": 7,
+      "attempt": 7,
+      "outcome": "ACKNOWLEDGED",
+      "assessment_id": "ASM-9e22a96b50cb4f6eaba1b0ff15f7",
+      "elapsed_ms": 16.46393600000806
+    }
+  ]
+}

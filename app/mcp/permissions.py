@@ -58,6 +58,14 @@ class PermissionManager:
     """Enforces authorization checks on tool invocation and applies row-level filters."""
 
     @classmethod
+    def can_access_assessment_details(cls, system_dept: str, user: UserContext) -> bool:
+        """A public registry entry does not publish its internal assessment history."""
+        if user.role in {"auditor", "compliance_officer", "admin"}:
+            return user.clearance_level >= 3
+        return (user.role == "developer" and user.clearance_level >= 2
+                and system_dept.lower() == user.department.lower())
+
+    @classmethod
     def check_tool_access(
         cls,
         tool_name: str,

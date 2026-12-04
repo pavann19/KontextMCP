@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-04T10:06:48.171433+00:00",
+  "scope": "local",
+  "status": "PASS",
+  "source_sha256": "923fa67543c8d8206382e065032779d56bd2af910e44be13c8858d575114ca08",
+  "source_unchanged_during_run": true,
+  "source_scope": "All app/test/script Python files, requirements, curated/chunk/official JSON corpora and frozen evaluation inputs. Docker files are verified by the separate Docker report.",
+  "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+  "deployment_status": "UNVERIFIED",
+  "official_sdk_stdio": "PASS",
+  "external_desktop_hosts": "UNVERIFIED",
+  "semantic_entailment": "UNVERIFIED"
+}

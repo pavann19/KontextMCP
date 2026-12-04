@@ -22,3 +22,14 @@ def test_production_refuses_unsafe_configuration(changes):
 
 def test_complete_production_configuration_is_accepted():
     production().validate_runtime()
+
+
+@pytest.mark.parametrize("environment", ["Production", "prod", "staging", " production"])
+def test_unknown_environment_cannot_bypass_production_checks(environment):
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, ENVIRONMENT=environment)
+    configuration = production()
+    configuration.ENVIRONMENT = environment
+    with pytest.raises(RuntimeError, match="Unknown environment"):
+        configuration.validate_runtime()
