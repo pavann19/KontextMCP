@@ -1,0 +1,129 @@
+{
+  "dataset_sha256": "bb017fead11ce278560237abd5e164ce4b91ed77559a5ff1ca5c057b465e8c47",
+  "queries": 24,
+  "expected_article_returned": 20,
+  "source_verified_answers": 24,
+  "limitation": "Previously inspected fixed questions with software-authored expectations; not a new independent holdout or legal accuracy measurement.",
+  "results": [
+    {
+      "id": "HOLDOUT-01-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-01-de",
+      "expected_article_returned": false,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-02-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-02-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-03-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-03-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-04-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-04-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-05-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-05-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-06-en",
+      "expected_article_returned": false,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-06-de",
+      "expected_article_returned": false,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-07-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-07-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-08-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-08-de",
+      "expected_article_returned": false,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-09-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-09-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-10-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-10-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-11-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-11-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-12-en",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "HOLDOUT-12-de",
+      "expected_article_returned": true,
+      "grounding_status": "SOURCE_VERIFIED"
+    }
+  ]
+}

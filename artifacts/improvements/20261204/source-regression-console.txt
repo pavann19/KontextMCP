@@ -1,0 +1,1 @@
+{"source_fidelity_status": "PASS", "queries": 225, "excerpt_answers": 211, "source_fidelity_failures": 0, "expected_article_rate": 0.8488888888888889, "fixed_question_matches": 20, "fixed_questions": 24}

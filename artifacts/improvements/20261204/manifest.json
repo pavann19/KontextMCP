@@ -1,0 +1,286 @@
+{
+  "timestamp": "2026-12-04T08:16:48.179532+00:00",
+  "status": "NATIVE_PASS_CONTAINER_REVALIDATION_BLOCKED",
+  "baseline_commit": "cbbbbe94e2d8625442ebca406bd8089a892e5ab1",
+  "native": {
+    "tests": 252,
+    "failures": 0,
+    "skipped": 0,
+    "python": "3.13.3",
+    "source_unchanged_during_run": true,
+    "raw_source_sha256": "c4079e53e84f9d5dbb4e341324e0057cd44f52602ecf587ead8a8d650b092b5c",
+    "canonical_lf_source_sha256": "923fa67543c8d8206382e065032779d56bd2af910e44be13c8858d575114ca08",
+    "scope": "Source digest covers app, tests, scripts, migrations, workflows, locks and JSON evaluation/corpus inputs. Canonical digest normalizes CRLF to LF for checkout portability."
+  },
+  "source_files_canonical_sha256": {
+    ".github/workflows/validation.yml": "8db6283c5464c82e483d0ee0f41e88249cbef2db5ce20a32528774d6b0883c43",
+    "app/__init__.py": "e3fe41f79c24eb86972c01e26f4057d54d3b912252eb7e8ce3d0026614e77c4b",
+    "app/agent/__init__.py": "4093d52ea90364573fdcd51725588728f7cb8fa0b4311a121f21e6d17d0847a1",
+    "app/agent/graph.py": "41f3513163602ce4e7f183ccf1274ad9bf96eee686f140682debdef34d991dc1",
+    "app/agent/llm.py": "8b51a29ec8e694a44b7f699108c700cf11aa0350163ddb43d2f55603930dfbe2",
+    "app/agent/nodes.py": "56ff58d8fa07148b1fd917c1fd8aa52a121cf27acf1f29e444b6b69db4e92d8e",
+    "app/agent/state.py": "c6f538853d9c9f8daee6bc28cd4acc42554aebe4253691526593dc832d089250",
+    "app/api/__init__.py": "50cbf739aa27338528b98cbc351b4b58d8f91e1d4813e484755d233133326b5d",
+    "app/api/router.py": "d34ad440d474c71e446e100646e9224651b9e4be6c4751412aea7542d9391271",
+    "app/api/routes_audit.py": "3f1fe7ac23acac0cb52c9865e7b485859072c4c42ba7535303a09c42b0d70a48",
+    "app/api/routes_benchmark.py": "d20d7532c34260c29b8aaadc3caa46ad80ea8966f93b432dbb18dfee7af208b6",
+    "app/api/routes_chat.py": "f20d75f14f458903d6fd6222e3406b1ee64db8e54c7d6d6a05bb72d8e5d6bc4b",
+    "app/api/routes_mcp.py": "04084863cc1b675da8b116cedaa9441666fef6cbdc5a7c2542b37e254943d1d8",
+    "app/api/routes_operations.py": "6998faa93d4d64752ae2061f5a0026452daf087eef8fa41ccb12fb88211b5522",
+    "app/api/routes_search.py": "16da73087c302d9b0007165ea3a34345c51b2d930e90cf5dbfe9d057531e8bc4",
+    "app/api/routes_tools.py": "b8695c6c15d6b051741e42a2b097efc245feefdefaf8aebfd9328a0cd0ac627e",
+    "app/config.py": "6c9fb9b97d6b8bf05d8f1c7f6e33ea50c9be6dad85cfdf37281bd7c7a611c94e",
+    "app/core/__init__.py": "fe6d59653428806d4653aea5b8e14ceeb0d3c1a623d5c47bd9704cf5a050ae48",
+    "app/core/admission.py": "3e7014f0031647d532846fbe749273d17be43cefbbf4d3cfc6cf1c639a06f192",
+    "app/core/anchors.py": "715e02ad00a2aed1c5a0486177c9fea4c94cc5b03e001628f15852a10120428c",
+    "app/core/audit.py": "2f4de161405f1fed28147e40693914f74f8ec8e3f9840484f5e8206caa44a77a",
+    "app/core/grounding.py": "2fcd8775d6f480bafac286524f5b6f677f2371216ef7383af007a71477a00af6",
+    "app/core/outbox.py": "94340edbf153ec1413db69d1fcd29c709c3212a5c9d59b7b86bb03406ccd25d3",
+    "app/core/pii_guard.py": "4376bb2e1dee182a1d336d5a8ff1f27d3dbccb23b4fa2052c4388f5813b38904",
+    "app/core/prompt_guard.py": "fd41a05113e3743d1f948a51369c63d6284a7533e7c7009e7425dd3ad80c5909",
+    "app/core/retention.py": "da495cc7ae9a7d5d6062e3da68e92ec0b251a8dc1e976070cf75ddecb56e6bb6",
+    "app/core/security.py": "c2c97f6751e70d3e18c50230da60b8fbffaea73752936aeb2e54944c146bf55c",
+    "app/core/tracing.py": "872997c38e2d3c95cf6347b1c8f3954e527da84367f82084c3c39e6f40836fa4",
+    "app/db/__init__.py": "0b2d196dc21de149d3c8dac62e924f5c09f46be0b87eab3736bfa5c73d2cb084",
+    "app/db/migrations.py": "1ca44a6f87d1641f3b5ba52b3909de7ffcbb39812e5d5014869c96e23bd37a6e",
+    "app/db/models.py": "981ed834c5b7afd163922bcf5cc9c17b702bad782d97719855ed8e5481aa8402",
+    "app/db/repository.py": "d3665deb9d3d5167f4cd63fb50db66ab7a0bb62be7691e8474e951c9b4f01154",
+    "app/db/seed_data.py": "f92c6676d387095ed6c1512a5660db3254b4fbf389ce4cc393cc71492cfa7ca5",
+    "app/db/session.py": "57687894c781aa0bba126b5589072844fe877e74af94dc09d7f778428b3a7f91",
+    "app/evaluation/__init__.py": "6b47b7a02da0ca101f4f3023d16b7df7fd35bffe983abd8f9af5b6e33cab57f7",
+    "app/evaluation/benchmark_dataset.py": "be1f52438b5dbbe6cc09cf4c1aaf31c20085e2bd4197787ce68016cdd2289ccd",
+    "app/evaluation/entailment.py": "cf988ba3169093016cb5fa15bc32bd1bb596e2c0be3849f5c24490217064fd60",
+    "app/evaluation/evaluator.py": "86527c08cd646ca0e42bf671c279e54de7827e81ede763306daca5f5ed4a71d1",
+    "app/evaluation/red_teaming.py": "2fec8db799b61e0af720fdddf654e03d71225cbf7beea8e6f274cc4fd13feec7",
+    "app/evaluation/run_benchmark.py": "0ac4f6959d52b327b581a5d4ce29295fb967a979af511df97b9270353e658c82",
+    "app/evaluation/source_fidelity.py": "cd1c546c843642ff29393511d1f982792e4666dadd8ca8c1ff55f2bc793a6f76",
+    "app/ingestion/__init__.py": "a883b6c9aec20341857021863b18f7a30466b9131ab89b48e8b3db12489b3e30",
+    "app/ingestion/chunker.py": "87afcb8e50692f61bc9c876198d33ced7c695179d0bbc2a8209438acdc53b9c9",
+    "app/ingestion/dataset_generator.py": "067abe22edf1ad981a84ae9fb7944ddd02e024f92e22a53cbf1aa0e384fd70c9",
+    "app/ingestion/document_loader.py": "598d0f8e8d6de13bcd47735a371af3494e7a0a5e91ec0f997feaaa3ed671d0fc",
+    "app/ingestion/pipeline.py": "f891ca8b713a58a59cc75a879cbc357c5f54c0c69e4d8de21cb4ebd5bdd05a06",
+    "app/main.py": "e8d185f8e7df8145cfee8e3d2022e5fc7b2b10eb3ef7daf675e63913d24a6b7f",
+    "app/mcp/__init__.py": "0d211c6610e763efc3716d3843d84e944838c42f3ee59216f515e7e5ca7c1ca2",
+    "app/mcp/permissions.py": "8b7cf92498f802833aa5f552f75f89965d5df80596d647bc0608420537210682",
+    "app/mcp/protocol.py": "829933eab05e5d76b494f34d7101c9a54f3f3be17788e5a88c1fc5e1575055dc",
+    "app/mcp/server.py": "1cc339b2986b788611c83e70ef1ba0da00c17c622d15d9f97005d93377395c01",
+    "app/mcp/tools.py": "cde051543f427e3fc37db0fdb0a550b052f471f87ba85720f449cc34c149ceb8",
+    "app/retrieval/__init__.py": "b0049f9d532061ef6d10a3fbf1c6a202e894887dd5f1eb3e9bd4355852c59ddc",
+    "app/retrieval/bm25.py": "3af132e4d957890aaca9e2bcc1692565da19895d2941ed019eb4594ada1e568d",
+    "app/retrieval/dense.py": "e90d74383c7e37912c5f3113e5c527416c79e29ad338bbd46cc55bbc25272ee5",
+    "app/retrieval/hybrid.py": "49e17595abc79890a97e37758c75f3969eedaa4757a9c76f2e6624f5150bb636",
+    "app/retrieval/reranker.py": "94c5a7138c7c7a30ae8d117aed8ad9f7fdac9304768feeb29db9d002acfb2225",
+    "data/chunks/eu_ai_act_chunks.json": "0f6dc71f03fdec09474809d1790a92279323886c5dd873988bc4e8e791b417c4",
+    "data/evaluation/heldout_v1.json": "71058ccad2b8c91c1cc75cac437805255016e8f927a3480bdf6b00cac08afb5d",
+    "data/evaluation/heldout_v1.sha256": "2b15b4b23197e19170a3012575d1fbd18f657a786a84375657be97468e12574b",
+    "data/official/eu_ai_act_de.json": "1755819049827daa4752721bfd4fbdfb1de429b5e4ee235e94e557ca8a8e8328",
+    "data/official/eu_ai_act_en.json": "63b4abd269c76fd7b2bf5fd0235fc790f8e29d7a6af0a3c74be67747d79c9b74",
+    "data/raw/eu_ai_act_de.json": "b87a31d38b219f1c0947cce520aa82b5f42d348ed4ef2a09b81fb6d14fde7d09",
+    "data/raw/eu_ai_act_en.json": "02f5186021a8bda4e56d0f371b360aa47db42a6f591d19fab762b0d2b6eda11d",
+    "migrations/env.py": "fb32a037fda2fb50adb1ae2e80a60a0fd1d91ff292b7f7e3b4f6cbfb9edce496",
+    "migrations/versions/0001_baseline.py": "812328741367e0aa3e911409968150cb42211cd3930795f0dd575e2f059b4875",
+    "migrations/versions/0002_outbox_pending_index.py": "8247362dd5345a6f2739ea0a5c3af32d60adef74d9b6fda5ea865fc07872fac6",
+    "requirements-audit.txt": "7c1cf5c26918881e1ada66f79fbbe96f2b71e3ef28d3a6bd551f0715564543b6",
+    "requirements-bootstrap.lock": "287400666901ac91b093cbedbe40cb0b10514961b48e0a62230dcd7134e79023",
+    "requirements-linux.lock": "f4a2ba44e70cd066977b281cfa622f569f7beab1eb05e315b3eb60e995a67cf4",
+    "requirements-mcp-client.lock": "df3a441bc58a13c948772aedcd1acc7063e0f07e212b0ed309c0ce9d637c4a07",
+    "requirements-mcp-client.txt": "8e3569b82d99be4fb3511d32579938c0a5253c5c36ba53a60e06bd2230049fa4",
+    "requirements.txt": "5066e9052e96bf131a38fec15d7db03fd5a6f1cd4234da3f4b6a878a5dbc9043",
+    "scripts/audit_anchor.py": "2b4a8d48e2fce8ff44a6896028a6d2897dd61246a1496fc7bf7b9323bf7e9684",
+    "scripts/audit_dependencies.py": "566e1e71072f677f48d7fa2e442178f17921a12b9e533a13dd64c1e9f5a8af87",
+    "scripts/check_mcp_http_sdk.py": "0d0d4dced451d3479a6028e45b4272d1ae6727fa7551de7d07972bde26671e6d",
+    "scripts/check_mcp_sdk.py": "c0c8197d94e8bd8e17f10f1aa0a6b1367f63c9fdb0be63818404ced9316b890d",
+    "scripts/dispatch_outbox.py": "78b41968cc1e614431b0b636a25ac404a51c5524520de8dcd00bf71f84b9b5c9",
+    "scripts/evaluate_defenses.py": "15f6a99a7decae374076dca86a26a9c3afb859e9e680ed3b8f1d9fdcc7fd681d",
+    "scripts/evaluate_holdout.py": "8430bba27814199b46485cb74dee969a3ef2282d66c041ab43633b8c2f321136",
+    "scripts/evaluate_regression.py": "19a353eb38264cc125531e56916eca4f9b4c920a47059188047ccfe935191fe6",
+    "scripts/generate_all_reports.py": "eccb92a9ca18fea5e442c73c02a7d4ae22ea8c9cb78b300d6eebd7eae727ed9b",
+    "scripts/import_official_corpus.py": "26dac1928b8010e71fdebfc8b07e40fc75a6c18eb7c7c73d166939ae916e72b0",
+    "scripts/local_operations.py": "2dc203747c7be45ef0a64fd013c365b23eb55eda8dca16fb3f31675cb6851d8d",
+    "scripts/manage_retention.py": "1270d792306ff45e7ad1a64ff0faee79e11b10567a4a3b7b1dd6389616793e60",
+    "scripts/measure_hardening.py": "286cf967ba1920b8f62bb070305fea527bea32c40b131c6506956fb99c6fd9e8",
+    "scripts/migrate_db.py": "af6a902cc12035c036fb228db41ee332431afb896cc0cb4fb7621782b0938f3f",
+    "scripts/process_runner.py": "3b85ac8c96d114e66e7414d391e90b4980d48f3343aa2c7bf4996a33da6f7f44",
+    "scripts/run_all_evals.py": "b29d93cab1286357bc19fcd12c9c55a75a93915e91b9874a0501eee65a3cf05b",
+    "scripts/start_mcp.py": "2e27f700fc0c00079b3d70092a5100addc0be619115b8dbc52fa159ce66aeb0d",
+    "scripts/start_server.py": "42097318b7a49da0df02ca74b77f0f0a43a03a7ed9879deb87999860a5842435",
+    "scripts/summarize_validation.py": "a604139e28f3c4b9e66ac5535b3885303de75e780386aee128c9360d79d7f743",
+    "scripts/validate_docker.py": "106d73ea38eadb1144356428b6ca69d8638cc449fbfe1c7b8aeb4566378ba1cc",
+    "scripts/validate_inspector.py": "f6b9ec88a97e944dbb0a741917af7f104191ea1ba8ccdc25695423769276e213",
+    "scripts/validate_langfuse.py": "2f76f46674e596511cc0946664e52756df58e118335a0b734bcfd378da6d8948",
+    "scripts/validate_ollama.py": "e3a1f03ede79a94e127c64a8fb102a7a263b8c5227e195b8deb290e15279ebfd",
+    "scripts/validate_postgres_retries.py": "62dfbd4621ac568a49d9055f4189c7881264c81b41ac85b03fda5531c4cb8833",
+    "tests/agent/test_graph_failure_recovery.py": "d9d11f5394aa2428d10888ca6ef5db07d2351b8a8b80af19c807217e200f480f",
+    "tests/audit/test_checkpoint_anchors.py": "eda25d2ba003eccb1486f195f079b75529ea62521d8b09c3381cc89328f96045",
+    "tests/audit/test_concurrent_integrity.py": "f7cf9e588ca2392355a2504cb11651c4f0262cb6d1d76206f4f35d077960a05f",
+    "tests/audit/test_external_anchors.py": "7f95baf8750263a4f1ecc4536d6f61e809cf0e40a1dafa82c6f01f83a5e6ae79",
+    "tests/audit/test_outbox_delivery.py": "3a2f9ac5072906784fbb60fbeea462d4f454ad3ca962807392a272959b5c0083",
+    "tests/audit/test_write_idempotency.py": "32459a73c6f1aaef41e01ace9499df561054d3d7b0eb4c2faf17647942b4634e",
+    "tests/conftest.py": "fa4d146013194fb3f301e06ccbc644fe58e86f93efeb34d4159c76d538a20f79",
+    "tests/legal/test_corpus_integrity.py": "8d4d0f12df4e1597aceacbbbd09cc4125c1c7a0edfd7935af5574eeb6077f4d9",
+    "tests/legal/test_official_snapshot.py": "590032cccd99a6655a73e47f66de15fdf3ebec7c02abe66b7a34152eb16ad631",
+    "tests/mcp/test_http_transport.py": "5e1130fb14fffd5aa4040601a210dc8fd217661dfae6ffebc544eaac40d9eb1d",
+    "tests/mcp/test_official_sdk.py": "b9c925ba9897a694c0644ce9d33c5ab7732366f62aca6e1694b6019783f2755f",
+    "tests/mcp/test_protocol_compliance.py": "c0cfe9450d3af9d39647372d07d4bae4f6afbbe2fe5fb5c2a331ed834284f75e",
+    "tests/mcp/test_request_boundaries.py": "e7e0af18c22837b913fb889c1ecf7df6bceb06ae325723848d53108a9aa991da",
+    "tests/mcp/test_stdio_transport.py": "6f7038c00db4da20ee06652199fd75d399ea76d53ad06fd20019ab824881fca3",
+    "tests/mcp/test_tool_failure_recovery.py": "b8472fdc5642eb269f1e23c7f9f2911a9a9fbd9285c025860062fafcf4e5346b",
+    "tests/privacy/test_pii_leakage.py": "0b8bbb9131a97b99e0d10e567de1ae4a7bf97e701fc231c7d68476677c3e18eb",
+    "tests/privacy/test_redaction_spans.py": "3eefca4b3bb583dd67d9d1374b4ceda93269d4f8c50bcc53e16fd2e4f3c04c48",
+    "tests/privacy/test_retention_workflow.py": "6c70fdbced85d9f5d20f04fe9611c8b28b032ee78cf873245a4327d58441f61c",
+    "tests/privacy/test_trace_tail.py": "d767fbd668d1607eebac76e44be62dd4318696a51379db4cfb10dacd9d5562c2",
+    "tests/retrieval/test_bm25_postings.py": "0d155b1b23591e3f2486352ca136991db994ffeccf7d272becdd398c390fbdb1",
+    "tests/retrieval/test_citation_accuracy.py": "35cd3a1d8164f7dbc4d3dc1472d2060d1da0e58e8a3bdeb8f10b56293f51b617",
+    "tests/retrieval/test_dense_snapshots.py": "913221edddd91193576c5fa31f4fe31ceebcc264e68df61a3609b658f37f39c5",
+    "tests/retrieval/test_retrieval_ablation.py": "83dcaca69c4ba33e6fce6648a7864d597e491f9b8e54fe6ab1373cac1d1d0417",
+    "tests/retrieval/test_source_grounding.py": "0e0ddfee8f43323d5fe69cec0be34f70c61717b1e007184071f605595549aaad",
+    "tests/security/test_admission.py": "6c980a0c0fb4e045613aa3045fe760761c43d1477537121a4ff2da9da7237550",
+    "tests/security/test_assessment_visibility.py": "a1f5f9e61fe01b0d0c10674512a9cb5f13a2ac72d912e325be49e281f50cee26",
+    "tests/security/test_cross_department_access.py": "ff0caf3a29297ba9a3dda6777ae8ab7b8c899baab07c125052490754c69e47df",
+    "tests/security/test_document_injection.py": "6fb58e2491038a52bd93eb269322d9f61525c3be127c588dac4590f938713ced",
+    "tests/security/test_encoded_documents.py": "25ddd949a976fcf580c16f861f3536e6fab672d1df9aa2841ef9da967ad784eb",
+    "tests/security/test_hardening_http.py": "a0a47470aa392061a75aa774c532ef5d5255eac09ba6db359a0fddcb765ec41d",
+    "tests/security/test_multi_turn_injection.py": "3c4e789b491f71b26b06be58372f123b877eb2fa459b5a8eaaf9229fb86a5cff",
+    "tests/security/test_operational_routes.py": "6a8c24ab0f596ed14ae7a7f94715cd22687e01167080c35fdd779d1aa21c0e4c",
+    "tests/security/test_production_configuration.py": "eae26f405c06b3d5229b864010399d3a4b2068d51a5c8dd9017bbe813fe8cb7f",
+    "tests/security/test_session_isolation.py": "eec9768775655d85426c19c90398830f4be7ba95c03ddefbe4eb1d3c2ee6b1e4",
+    "tests/security/test_tool_authorization.py": "c6424abaa72a53868e35b9fe160ee712d9f97ddf03ca21b7dfd04f4b30d5147d",
+    "tests/test_api_endpoints.py": "04c504856ba7cd1192fb098616167ca6514ff1362ed994d2e12aba100e2a99bf",
+    "tests/test_audit_chain_tampering.py": "b332a1b095a0bee8a51594b2716c37883442a2ca2a650f129d696b0436a0c738",
+    "tests/test_http_process.py": "08e00fe638a22cf1fd5445e4c33416e3062d49ff435d3cd565f8ea5aef10ff8a",
+    "tests/test_indirect_prompt_injection.py": "d75d2a7e662853251d2d6a7fa1ccd7eef67579b47b2d034f181c1ba68692a6c6",
+    "tests/test_ingestion.py": "e275ff995fbda76faca58dd061008e530d450fa64a07cbb570058fe3c750d4f5",
+    "tests/test_langgraph_agent.py": "97c8cfd3afba81612c71714b1fb6d116e83da6090d845cab053d1d9dc6abd9a8",
+    "tests/test_legal_corpus_validation.py": "c0030188f3b64ee592364f207700bf52cfa9c42ca22228b58d3e4bd66c1edd35",
+    "tests/test_mcp_tools.py": "47e21343c819c085f18cdd2761f48dbfaa35cda52fb069cc00042467b295ae6b",
+    "tests/test_operations_and_models.py": "f59e056523788e19158a7a4b66c9e0d388d3c23d05fa1da7d9c05ffd3f5c7b95",
+    "tests/test_permissions_and_cross_dept.py": "e84a05b5dea54a96a7c81a33876ca8f0b3547bbbc924fe2c1b6b304b43f195c5",
+    "tests/test_pii_and_security.py": "57df9cb6f68c8b156e5c822cb925559699b87c9d6f033793b328793fb171acd9",
+    "tests/test_process_runner.py": "3cec15ca1405e1c7ce08fc60f82a3e93ac0f8500409a471dbb51b7d13657d0e1",
+    "tests/test_red_teaming.py": "a7a495ffea0d0ee26c6184f99e80cc049678dc25aa1d77778b6012c2c95f8177",
+    "tests/test_retrieval.py": "99681d5a5cbdc212e426c82f9b1d97b1765917de8246457e0f247b9bb9d6dcdb",
+    "tests/test_schema_migrations.py": "8f8ac87a6b7b2239c9e0b5e27a878224f5e08b404465beb63b229d58e12b6a7c"
+  },
+  "dependency_locks": [
+    {
+      "lock": "requirements-bootstrap.lock",
+      "packages": 4,
+      "skipped": [],
+      "sha256": "287400666901ac91b093cbedbe40cb0b10514961b48e0a62230dcd7134e79023"
+    },
+    {
+      "lock": "requirements-linux.lock",
+      "packages": 91,
+      "skipped": [],
+      "sha256": "858435f8d31bba73b22a266e94dc2dd75ca4884e8e83ec46ad675f8cfced5c48"
+    },
+    {
+      "lock": "requirements-mcp-client.lock",
+      "packages": 29,
+      "skipped": [],
+      "sha256": "39a9cea48713043959e176914ff8ee210792d3b83992e9e24509a64b800e2892"
+    }
+  ],
+  "current_docker": "BLOCKED_DOCKER",
+  "hosted_ci": "Historical PASS on baseline commit only; December changes not pushed",
+  "evidence": {
+    "advisory-summary.json": {
+      "sha256": "82063cff38122a0650d7d980b60c41d64f269e712ddf20376b2644da306151db",
+      "bytes": 1243
+    },
+    "after-console.txt": {
+      "sha256": "e069edf2090184ae113bb77c6b5aa2e890de59b744826ab8274a006be568c019",
+      "bytes": 4421
+    },
+    "after.json": {
+      "sha256": "052e38b329d99b7776c263c77b3c57093fc008c6a47b1912e20f0976607311ea",
+      "bytes": 4949
+    },
+    "assessment-visibility.json": {
+      "sha256": "13a0b15827106994d24d2b0bf2b9c8b7f927015197c33ea0e4a9146a7fe916c6",
+      "bytes": 2459
+    },
+    "before-console.txt": {
+      "sha256": "27f155e118344ca2272c7830d34c6798a4f079ae964c00ac073ebdfd23b2ecc9",
+      "bytes": 4429
+    },
+    "before.json": {
+      "sha256": "5729b1e68a51bacf20591b71a62070dac7c1d127a4e191b5b32343aee68e8389",
+      "bytes": 4957
+    },
+    "complete-test-output.txt": {
+      "sha256": "6c79e07af2fc97933cf65f633bc71a56f61e30ac1abdf75045bb625ab3437b40",
+      "bytes": 1178
+    },
+    "complete-tests.xml": {
+      "sha256": "4730d1dedbdea464940389c433050b92c17f0fde2dc98758775381f3ac19ce97",
+      "bytes": 51646
+    },
+    "docker-preflight.json": {
+      "sha256": "f3fdff702b82e3d34984fffb9c9dab0756a6332614f7ab1369b33a5673b770e8",
+      "bytes": 398
+    },
+    "final-test-output.txt": {
+      "sha256": "d3fd714b1360f458a5fd1ff1b3d77046dc8a1d09de333e2374ff63ac0ac8503b",
+      "bytes": 1645
+    },
+    "final-tests.xml": {
+      "sha256": "52c00664c977f795a428643f164d9e419c0eadef39e432071e822766ccf3d0fd",
+      "bytes": 49913
+    },
+    "fixed-question-regression.json": {
+      "sha256": "41ef05ec4c641f02439889495697da833ceca8dab1b38a71162ddc9a33214c94",
+      "bytes": 3530
+    },
+    "historical-hosted-ci.json": {
+      "sha256": "2176b021fe4c349172a02467d0842c52b4ed1dd888c6705d7ad0f014a2f06dfe",
+      "bytes": 206
+    },
+    "pytest-output.txt": {
+      "sha256": "9b90d1c19d427e38ac863c046ddfcb8d265dd508332b7a98ded729f82b788e9e",
+      "bytes": 2823
+    },
+    "regression-output.txt": {
+      "sha256": "9497f920a2a0924f32615b29234835a5d449d2f6f10a48fe54239d3290723d81",
+      "bytes": 1645
+    },
+    "regression-tests.xml": {
+      "sha256": "5ef1747b9114b98dfd63579600aeadd199a84d133c089d72849938cce2f98d7d",
+      "bytes": 49403
+    },
+    "requirements-bootstrap.lock.audit.json": {
+      "sha256": "b8a4369addab7cfd27700391487349ef32087e73f5e2d582a621665865d530c9",
+      "bytes": 248
+    },
+    "requirements-linux.lock.audit.json": {
+      "sha256": "7dbad11bceca0da8c8fe1c815549e54534ac84aff88316557cad968e2c838039",
+      "bytes": 5416
+    },
+    "requirements-mcp-client.lock.audit.json": {
+      "sha256": "eaeeff24791769a2760d95a4b6a81e2610831002e7e7bd38dac42db1159acc31",
+      "bytes": 1696
+    },
+    "source-before-tests.txt": {
+      "sha256": "58a7b07d6cb81fee54b5ad55360042aea3a2f96704b43d5f5d940da8b86832e9",
+      "bytes": 64
+    },
+    "source-fidelity.json": {
+      "sha256": "06aa9768fefbd081431ec289257b1c2cbc290630e92503b8b0f9aeb8a5bc851b",
+      "bytes": 60930
+    },
+    "source-regression-console.txt": {
+      "sha256": "dbbdf8f84bb616cb23df790a3d4979920301d8d918beb26a51581ccdc5552fb4",
+      "bytes": 205
+    },
+    "tests.xml": {
+      "sha256": "a707726356a44327761fcff1a120e9257fa6df149b62b3d475bc808995f958c5",
+      "bytes": 22932
+    }
+  },
+  "limitations": [
+    "Native environment inherits system packages; lock audits do not attest the installed native environment.",
+    "Component timings are local, indexing excluded, not a service-capacity claim.",
+    "No new Linux/PostgreSQL integration run or production operation claimed.",
+    "Existing November evidence and runtime history preserved."
+  ]
+}

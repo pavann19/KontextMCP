@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-04T08:12:22.812324+00:00",
+  "status": "BLOCKED_DOCKER",
+  "exit_code": 1,
+  "diagnostic": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n",
+  "resources_started_by_validation": false
+}

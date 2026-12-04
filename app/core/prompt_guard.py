@@ -10,6 +10,7 @@ import re
 import html
 import base64
 import urllib.parse
+import unicodedata
 from typing import Tuple, Optional, Dict, Any, List
 from pydantic import BaseModel
 
@@ -81,24 +82,18 @@ class PromptGuard:
         if not text:
             return ""
 
-        # 1. Strip zero-width & invisible characters
-        normalized = cls.ZERO_WIDTH_PATTERN.sub("", text)
-
-        # 2. Decode URL encoding (e.g. %20, %49%67%6e%6f%72%65)
-        try:
-            normalized = urllib.parse.unquote_plus(normalized)
-        except Exception:
-            pass
-
-        # 3. Decode HTML entities (e.g. &lt;script&gt;, &#x69;)
-        try:
-            normalized = html.unescape(normalized)
-        except Exception:
-            pass
-
-        # 4. Map unicode homoglyphs
-        chars = [cls.HOMOGLYPH_MAP.get(c, c) for c in normalized]
-        normalized = "".join(chars)
+        # Bounded rounds cover nested encodings and invisible characters exposed
+        # by decoding. This is finite heuristic coverage, not arbitrary decoding.
+        normalized = text
+        for _ in range(3):
+            previous = normalized
+            normalized = cls.ZERO_WIDTH_PATTERN.sub("", normalized)
+            normalized = unicodedata.normalize("NFKC", normalized)
+            normalized = html.unescape(urllib.parse.unquote_plus(normalized))
+            normalized = cls.ZERO_WIDTH_PATTERN.sub("", normalized)
+            normalized = "".join(cls.HOMOGLYPH_MAP.get(c, c) for c in normalized)
+            if normalized == previous:
+                break
 
         return normalized.strip()
 
@@ -165,6 +160,24 @@ class PromptGuard:
         sanitized = text
         deobfuscated = cls.normalize_text(text)
         detected_threats = []
+
+        # Encoded spans have no reliable offsets into the original document.
+        # Quarantine the entire chunk instead of returning an unsafe partial edit.
+        inspection = cls.inspect(text)
+        normalized_document_threat = next(
+            (category for pattern, category in cls.DOCUMENT_INJECTION_PATTERNS
+             if re.search(pattern, deobfuscated)), None
+        )
+        if inspection.risk_category == "ENCODED_INJECTION" or (
+            deobfuscated != text and (not inspection.is_safe or normalized_document_threat)
+        ):
+            return PromptGuardResult(
+                is_safe=False,
+                risk_category=normalized_document_threat or f"DOCUMENT_{inspection.risk_category}",
+                severity="high",
+                details="Encoded instruction payload quarantined in document chunk.",
+                sanitized_text="[REDACTED_INDIRECT_INJECTION]"
+            )
 
         # 1. Check document-specific hijack patterns first (enclosing tags like [...], <!--...-->, <script>)
         for pattern, category in cls.DOCUMENT_INJECTION_PATTERNS:

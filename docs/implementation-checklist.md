@@ -14,7 +14,11 @@ User authorization: implement the README pending items; use suitable project def
 | Retention | Inventory and encrypted quarantine/export + reviewed deletion workflow | Fixtures round-trip and tamper rejection; do not delete user history automatically |
 | Optional services | Real Ollama source-selection mode and Langfuse deployment/export validation | Actual generation + loaded model and accepted/retrieved trace, or explicit resource/access blocker |
 
-## Evidence on 8 November 2026
+## Follow-up on 4 December 2026
+
+See [measured fixes](improvements-2026-12-04.md) for the latest native regression suite, privacy/authorization fixes and retrieval measurements. Existing reports below describe the November snapshot. Hosted CI passed for the initial publication (`cbbbbe9`); the December source still needs a fresh hosted/Linux run. The latest local Docker engine preflight is blocked.
+
+## Historical evidence on 8 November 2026
 
 Current native and Linux suites each passed **172 tests, zero failures and zero skips**. The locked [20261108T105838Z run](../artifacts/docker/20261108T105838Z/report.json) passed 39 integration checks: explicit schema migration, 64 concurrent retry attempts at eight-way concurrency yielding 8 assessments, rollback/delivery-fault recovery, fixture backup/restore, dependency recovery and real HTTP MCP. A 60-second four-worker workload completed 2,018 requests with zero invalid responses. Source fingerprints and fixture cleanup passed. Earlier runs retain their own historical scope.
 

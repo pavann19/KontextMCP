@@ -1,11 +1,10 @@
-"""Dense vector retrieval engine using Qdrant (P6.3).
-
-Provides multilingual dense semantic embeddings and Qdrant vector indexing
-with payload filtering and fallback resilience.
-"""
+"""Qdrant retrieval with deterministic lexical vectors and corpus-snapshot filters."""
 
 import math
 import hashlib
+import json
+import threading
+import uuid
 from typing import List, Tuple, Optional, Dict, Any
 import numpy as np
 
@@ -87,6 +86,8 @@ class DenseRetriever:
             self.client = QdrantClient(location=":memory:")
             
         self.chunk_registry: Dict[str, LegalChunk] = {}
+        self._index_snapshot = None
+        self._state_lock = threading.RLock()
         self._ensure_collection()
 
     def _ensure_collection(self) -> None:
@@ -104,20 +105,24 @@ class DenseRetriever:
 
     def index(self, chunks: List[LegalChunk]) -> None:
         """Embeds and indexes all legal chunks into Qdrant."""
-        if not chunks:
-            return
-
         self._ensure_collection()
-        self.chunk_registry = {chunk.chunk_id: chunk for chunk in chunks}
+        registry = {chunk.chunk_id: chunk for chunk in chunks}
+        if len(registry) != len(chunks):
+            raise ValueError("Chunk IDs must be unique within an index snapshot.")
+        snapshot = hashlib.sha256(json.dumps(
+            [chunk.model_dump() for chunk in sorted(chunks, key=lambda chunk: chunk.chunk_id)],
+            sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        ).encode("utf-8")).hexdigest()
         
         texts_to_embed = [chunk.full_content for chunk in chunks]
         embeddings = self.vectorizer.encode(texts_to_embed)
         
         points = []
-        for idx, (chunk, emb) in enumerate(zip(chunks, embeddings)):
-            # Deterministic point ID based on integer index or chunk_id
-            point_id = idx + 1
+        for chunk, emb in zip(chunks, embeddings):
+            # A new corpus must not overwrite the old snapshot during an upload.
+            point_id = str(uuid.uuid5(uuid.NAMESPACE_URL, snapshot + ":" + chunk.chunk_id))
             payload = {
+                "index_snapshot": snapshot,
                 "chunk_id": chunk.chunk_id,
                 "doc_id": chunk.doc_id,
                 "language": chunk.language,
@@ -139,11 +144,17 @@ class DenseRetriever:
             )
             
         # Batch upsert points
-        self.client.upsert(
-            collection_name=self.collection_name,
-            points=points,
-            wait=True
-        )
+        if points:
+            self.client.upsert(
+                collection_name=self.collection_name,
+                points=points,
+                wait=True
+            )
+        # Publish only after a successful upload. Old points remain unreachable
+        # to this snapshot, including after a corpus shrinks or becomes empty.
+        with self._state_lock:
+            self.chunk_registry = registry
+            self._index_snapshot = snapshot
 
     def search(
         self,
@@ -152,18 +163,18 @@ class DenseRetriever:
         language: Optional[str] = None
     ) -> List[Tuple[LegalChunk, float]]:
         """Performs dense vector cosine search with optional language filtering."""
+        with self._state_lock:
+            snapshot, registry = self._index_snapshot, self.chunk_registry
+        if snapshot is None:
+            raise RuntimeError("Dense index has not been built yet. Call index() first.")
+        if not registry or top_k <= 0:
+            return []
         query_vec = self.vectorizer.encode([query])[0].tolist()
         
-        query_filter = None
+        conditions = [models.FieldCondition(key="index_snapshot", match=models.MatchValue(value=snapshot))]
         if language:
-            query_filter = models.Filter(
-                must=[
-                    models.FieldCondition(
-                        key="language",
-                        match=models.MatchValue(value=language.lower())
-                    )
-                ]
-            )
+            conditions.append(models.FieldCondition(key="language", match=models.MatchValue(value=language.lower())))
+        query_filter = models.Filter(must=conditions)
 
         # Support both query_points and search methods across qdrant-client versions
         results = []
@@ -186,23 +197,9 @@ class DenseRetriever:
             payload = hit.payload or {}
             chunk_id = payload.get("chunk_id")
             
-            if chunk_id in self.chunk_registry:
-                chunk = self.chunk_registry[chunk_id]
-            else:
-                chunk = LegalChunk(
-                    chunk_id=chunk_id,
-                    doc_id=payload.get("doc_id", ""),
-                    language=payload.get("language", "en"),
-                    article_id=payload.get("article_id", ""),
-                    title=payload.get("title", ""),
-                    chapter=payload.get("chapter", ""),
-                    text=payload.get("text", ""),
-                    context_header=payload.get("context_header", ""),
-                    full_content=payload.get("full_content", ""),
-                    keywords=payload.get("keywords", []),
-                    token_count=payload.get("token_count", 0),
-                    char_length=len(payload.get("full_content", ""))
-                )
+            if chunk_id not in registry or payload.get("index_snapshot") != snapshot:
+                continue
+            chunk = registry[chunk_id]
             results.append((chunk, float(hit.score)))
             
         return results

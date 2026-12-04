@@ -1,0 +1,23 @@
+[
+  {
+    "lock": "requirements-linux.lock",
+    "exit_code": 0,
+    "packages": 91,
+    "findings": [],
+    "diagnostic": "WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies\r\nWARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes\r\nNo known vulnerabilities found\r\n"
+  },
+  {
+    "lock": "requirements-mcp-client.lock",
+    "exit_code": 0,
+    "packages": 29,
+    "findings": [],
+    "diagnostic": "WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies\r\nWARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes\r\nNo known vulnerabilities found\r\n"
+  },
+  {
+    "lock": "requirements-bootstrap.lock",
+    "exit_code": 0,
+    "packages": 4,
+    "findings": [],
+    "diagnostic": "WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies\r\nWARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes\r\nNo known vulnerabilities found\r\n"
+  }
+]

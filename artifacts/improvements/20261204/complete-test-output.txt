@@ -1,0 +1,15 @@
+........................................................................ [ 28%]
+........................................................................ [ 57%]
+........................................................................ [ 85%]
+....................................                                     [100%]
+============================== warnings summary ===============================
+tests/agent/test_graph_failure_recovery.py: 8 warnings
+tests/audit/test_outbox_delivery.py: 8 warnings
+tests/audit/test_write_idempotency.py: 12 warnings
+tests/security/test_assessment_visibility.py: 6 warnings
+tests/security/test_hardening_http.py: 4 warnings
+  C:\Users\Gannoju Pavan\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py:3596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+252 passed, 38 warnings in 91.27s (0:01:31)

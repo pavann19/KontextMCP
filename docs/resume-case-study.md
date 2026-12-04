@@ -1,5 +1,7 @@
 # Resume and interview case study
 
+For the latest measured fixes and their reproduction commands, see the [4 December update](improvements-2026-12-04.md). The PostgreSQL/container case below describes the November snapshot; it has not been rerun on the December source. Hosted CI passed on the initial publication, not on the subsequent local changes.
+
 ## Positioning
 
 **KontextMCP — Backend reliability and security for an MCP-enabled document system**
@@ -9,6 +11,8 @@ Python, FastAPI, PostgreSQL, Qdrant, SQLAlchemy/Alembic, LangGraph, MCP and Dock
 Lead with correctness under retries and failures. The retrieval domain supplies a realistic workload, while the database, audit and operations work demonstrate backend/platform decisions. Describe deployment as locally validated. Do not claim production users, a managed SLA, legal approval, trained semantic embeddings, a neural reranker or hosted CI execution without corresponding evidence.
 
 ## X–Y–Z evidence
+
+December component result: reduced a 225-query BM25 batch median from **30.34 ms to 14.71 ms (51.5%)** on the 56-chunk curated corpus by replacing full-document scans with postings and bounded top-k selection. Rankings and exact scores matched the baseline. This is a local retrieval-component result with indexing excluded; do not describe it as API latency, service throughput or production scale. The [dated report](improvements-2026-12-04.md) also shows the much smaller common-term synthetic gain so the sparse workload is not mistaken for a general speedup.
 
 | Accomplishment (X) | Measurement (Y) | Mechanism (Z) |
 | --- | --- | --- |
@@ -47,6 +51,6 @@ Optional workload bullet:
 
 ## Evidence and limits
 
-Start with [implementation index](../artifacts/reports/implementation_manifest.json), then follow its latest Docker `raw_report` to `postgres-retry-case.json`, `bounded-load.json` and `docker-tests.xml` in the same directory. The dependency audit records lock digests and scan time. The workflow is supplied for future hosted execution; no push or paid/public provisioning is implied.
+Start with the dated December report for current native evidence. The [historical implementation index](../artifacts/reports/implementation_manifest.json) links November's Docker `raw_report`, `postgres-retry-case.json`, `bounded-load.json` and `docker-tests.xml`. The dependency audit records lock digests and scan time. The initial publication workflow passed on `cbbbbe9`; subsequent local edits do not inherit that CI result.
 
 Read [production design](production-design.md) for the invariants and release boundaries, and [operations runbook](operations-runbook.md) for incident/recovery procedures. These artifacts strengthen an interview explanation; they do not substitute for running the tests or operating a real deployment.

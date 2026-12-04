@@ -27,7 +27,7 @@ class MCPServer:
                 description="Searches bilingual German/English EU AI Act regulatory provisions, articles, and annexes.",
                 inputSchema=ToolInputSchema(
                     properties={
-                        "query": {"type": "string", "description": "The search query in German or English."},
+                        "query": {"type": "string", "minLength": 1, "maxLength": 16000, "description": "The search query in German or English."},
                         "language": {"type": "string", "enum": ["en", "de"], "description": "Optional language filter."},
                         "top_k": {"type": "integer", "minimum": 1, "maximum": 20, "default": 3, "description": "Number of provisions to retrieve."}
                     },
@@ -232,14 +232,14 @@ class MCPServer:
             return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}}
         req_id = request_data.get("id")
         method = request_data.get("method")
-        params = request_data.get("params") or {}
+        params = request_data.get("params", {})
 
         if (request_data.get("jsonrpc") != "2.0" or not isinstance(method, str)
                 or not method or isinstance(req_id, bool)
                 or not isinstance(req_id, (str, int, type(None)))):
             return {
                 "jsonrpc": "2.0",
-                "id": req_id,
+                "id": req_id if isinstance(req_id, (str, int)) and not isinstance(req_id, bool) else None,
                 "error": {"code": -32600, "message": "Invalid Request: Must be valid JSON-RPC 2.0 with a 'method'."}
             }
 

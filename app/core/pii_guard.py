@@ -56,7 +56,7 @@ class PIIGuard:
         self._pseudonym_vaults: Dict[str, Dict[str, str]] = {}
         self._reverse_vaults: Dict[str, Dict[str, str]] = {}
 
-    ZERO_WIDTH = re.compile(r"[\u200b\u200c\u200d\ufeff\u200e\u200f\u00ad]")
+    ZERO_WIDTH = re.compile(r"[\u200b\u200c\u200d\ufeff\u200e\u200f\u00ad\u2060\u200a]")
 
     def scan(self, text: str) -> List[Tuple[str, str, int, int]]:
         """Scans text for all PII entity occurrences, including zero-width obfuscated entities.
@@ -64,12 +64,17 @@ class PIIGuard:
         Returns list of (entity_type, matched_string, start, end).
         """
         all_matches: List[Tuple[str, str, int, int]] = []
-        has_zw = bool(self.ZERO_WIDTH.search(text))
-        effective_text = self.ZERO_WIDTH.sub("", text) if has_zw else text
+        # Match one canonical view, but always return offsets into the original.
+        # Normalized offsets cannot safely be used to slice obfuscated input.
+        if self.ZERO_WIDTH.search(text):
+            positions = [i for i, character in enumerate(text) if not self.ZERO_WIDTH.fullmatch(character)]
+            effective_text = "".join(text[i] for i in positions)
+        else:
+            positions = range(len(text))
+            effective_text = text
 
         for entity_type, pattern in self.PATTERNS.items():
-            # Check original text
-            for m in pattern.finditer(text):
+            for m in pattern.finditer(effective_text):
                 val = m.group()
                 if entity_type == "GERMAN_TAX_ID":
                     digits = re.sub(r"\D", "", val)
@@ -83,18 +88,21 @@ class PIIGuard:
                     digits = re.sub(r"\D", "", val)
                     if len(digits) < 7:
                         continue
-                all_matches.append((entity_type, val, m.start(), m.end()))
+                start, end = positions[m.start()], positions[m.end() - 1] + 1
+                all_matches.append((entity_type, text[start:end], start, end))
 
-            # If zero-width characters exist, check de-obfuscated text if not already matched
-            if has_zw:
-                for m in pattern.finditer(effective_text):
-                    val = m.group()
-                    if not any(val in ex[1] or ex[1] in val for ex in all_matches):
-                        all_matches.append((entity_type, val, m.start(), m.end()))
-
-        # Sort matches by start position in ascending order
-        all_matches.sort(key=lambda x: x[2])
-        return all_matches
+        # Cover the union of overlapping detections; skipping a longer overlapping
+        # match can otherwise leave a sensitive suffix in the output.
+        all_matches.sort(key=lambda match: (match[2], -match[3]))
+        resolved = []
+        for entity_type, value, start, end in all_matches:
+            if resolved and start < resolved[-1][3]:
+                kind, _, previous_start, previous_end = resolved[-1]
+                end = max(end, previous_end)
+                resolved[-1] = (kind, text[previous_start:end], previous_start, end)
+            else:
+                resolved.append((entity_type, value, start, end))
+        return resolved
 
     def mask(self, text: str) -> PIIReport:
         """Irreversible masking with typed redaction tokens (e.g. [REDACTED_EMAIL])."""
@@ -167,6 +175,9 @@ class PIIGuard:
         last_idx = 0
         recorded_matches: List[PIIMatch] = []
         counters: Dict[str, int] = {}
+        for token in vault:
+            kind, number = token[1:-1].rsplit("_", 1)
+            counters[kind] = max(counters.get(kind, 1), int(number) + 1)
 
         for entity_type, raw_val, start, end in matches:
             if start < last_idx:

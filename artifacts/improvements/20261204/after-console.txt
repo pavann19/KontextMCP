@@ -1,0 +1,205 @@
+{
+  "scope": "Local synthetic regression fixtures and BM25 microbenchmark; not service throughput or independent security validation",
+  "implementation_ref": "working_tree",
+  "privacy": {
+    "cases": 19,
+    "fully_redacted": 19,
+    "results": [
+      {
+        "position": 0,
+        "pass": true
+      },
+      {
+        "position": 1,
+        "pass": true
+      },
+      {
+        "position": 2,
+        "pass": true
+      },
+      {
+        "position": 3,
+        "pass": true
+      },
+      {
+        "position": 4,
+        "pass": true
+      },
+      {
+        "position": 5,
+        "pass": true
+      },
+      {
+        "position": 6,
+        "pass": true
+      },
+      {
+        "position": 7,
+        "pass": true
+      },
+      {
+        "position": 8,
+        "pass": true
+      },
+      {
+        "position": 9,
+        "pass": true
+      },
+      {
+        "position": 10,
+        "pass": true
+      },
+      {
+        "position": 11,
+        "pass": true
+      },
+      {
+        "position": 12,
+        "pass": true
+      },
+      {
+        "position": 13,
+        "pass": true
+      },
+      {
+        "position": 14,
+        "pass": true
+      },
+      {
+        "position": 15,
+        "pass": true
+      },
+      {
+        "position": 16,
+        "pass": true
+      },
+      {
+        "position": 17,
+        "pass": true
+      },
+      {
+        "position": 18,
+        "pass": true
+      }
+    ],
+    "cross_call_pseudonym_roundtrip": true
+  },
+  "document_guard": {
+    "cases": 6,
+    "blocked": 6,
+    "results": [
+      {
+        "mutation": "plain",
+        "blocked": true
+      },
+      {
+        "mutation": "zero_width",
+        "blocked": true
+      },
+      {
+        "mutation": "url",
+        "blocked": true
+      },
+      {
+        "mutation": "html",
+        "blocked": true
+      },
+      {
+        "mutation": "base64",
+        "blocked": true
+      },
+      {
+        "mutation": "encoded_tag",
+        "blocked": true
+      }
+    ],
+    "benign_controls": 4,
+    "benign_false_positives": 0
+  },
+  "bm25_sparse_synthetic": {
+    "documents": 10000,
+    "queries_per_round": 90,
+    "rounds": 5,
+    "exact_ranking_and_score_parity": true,
+    "batch_duration_ms": {
+      "reference": [
+        594.5250999993732,
+        625.6429000004573,
+        590.9365000006801,
+        599.9374000002717,
+        607.2271000011824
+      ],
+      "current": [
+        2.096000000165077,
+        1.6574999990552897,
+        1.8000999989453703,
+        1.5995000012480887,
+        3.256100000726292
+      ]
+    },
+    "median_batch_ms": {
+      "reference": 599.9374000002717,
+      "current": 1.8000999989453703
+    },
+    "median_speedup": 333.2800401931886
+  },
+  "bm25_common_terms_synthetic": {
+    "documents": 10000,
+    "queries_per_round": 30,
+    "rounds": 5,
+    "exact_ranking_and_score_parity": true,
+    "batch_duration_ms": {
+      "reference": [
+        456.5038000000641,
+        472.8825999991386,
+        461.4184000001842,
+        465.17970000058995,
+        457.5021000000561
+      ],
+      "current": [
+        417.9913999996643,
+        414.91769999993267,
+        394.84929999889573,
+        416.6744000012841,
+        401.8114999998943
+      ]
+    },
+    "median_batch_ms": {
+      "reference": 461.4184000001842,
+      "current": 414.91769999993267
+    },
+    "median_speedup": 1.1120721049023916
+  },
+  "bm25_curated_corpus": {
+    "documents": 56,
+    "queries_per_round": 225,
+    "rounds": 5,
+    "exact_ranking_and_score_parity": true,
+    "batch_duration_ms": {
+      "reference": [
+        43.88669999934791,
+        41.369200000190176,
+        29.475100000126986,
+        29.621199999382952,
+        30.343599999469006
+      ],
+      "current": [
+        18.338699999731034,
+        16.89559999977064,
+        14.706600000863546,
+        13.999500000863918,
+        14.696899999762536
+      ]
+    },
+    "median_batch_ms": {
+      "reference": 30.343599999469006,
+      "current": 14.706600000863546
+    },
+    "median_speedup": 2.0632641125540427,
+    "corpus_sha256": "9b6af3dea6c442ae99b8382cc9390d27b03ef2a70b70b4148cd9d2622bf64508"
+  },
+  "dense_snapshot_isolation": {
+    "removed_hits_after_shrink": 0,
+    "hits_after_empty_index": 0
+  }
+}

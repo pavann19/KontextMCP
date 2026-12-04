@@ -6,6 +6,7 @@ and exact Okapi BM25 scoring with inverted index persistence.
 
 import math
 import re
+import heapq
 from typing import Dict, List, Tuple, Optional, Any
 from collections import Counter
 from app.ingestion.chunker import LegalChunk
@@ -74,6 +75,7 @@ class BilingualBM25Retriever:
         self.doc_freqs: Dict[str, int] = {}
         self.idf: Dict[str, float] = {}
         self.term_freqs: List[Dict[str, int]] = []
+        self.postings: Dict[str, List[Tuple[int, int]]] = {}
         self.is_indexed: bool = False
 
     @staticmethod
@@ -116,6 +118,7 @@ class BilingualBM25Retriever:
         self.doc_lengths = []
         self.doc_freqs = Counter()
         self.term_freqs = []
+        self.postings = {}
 
         total_length = 0
         for chunk in chunks:
@@ -131,6 +134,7 @@ class BilingualBM25Retriever:
             
             for term in tf.keys():
                 self.doc_freqs[term] = self.doc_freqs.get(term, 0) + 1
+                self.postings.setdefault(term, []).append((len(self.term_freqs) - 1, tf[term]))
 
         self.avg_doc_len = total_length / self.doc_count if self.doc_count > 0 else 1.0
 
@@ -150,36 +154,32 @@ class BilingualBM25Retriever:
         """Searches index with BM25 scoring, optional language filtering."""
         if not self.is_indexed:
             raise RuntimeError("BM25 index has not been built yet. Call index() first.")
+        if top_k <= 0:
+            return []
 
         query_tokens = self.tokenize(query)
         if not query_tokens:
             return []
 
-        scores: List[float] = [0.0] * self.doc_count
+        scores: Dict[int, float] = {}
+        language = language.lower() if isinstance(language, str) and language else None
 
         for q_token in query_tokens:
             if q_token not in self.idf:
                 continue
             idf_val = self.idf[q_token]
 
-            for i in range(self.doc_count):
-                if language and isinstance(language, str) and self.chunks[i].language != language.lower():
-                    continue
-
-                tf = self.term_freqs[i].get(q_token, 0)
-                if tf == 0:
+            for i, tf in self.postings[q_token]:
+                if language and self.chunks[i].language != language:
                     continue
 
                 doc_len = self.doc_lengths[i]
                 numerator = tf * (self.k1 + 1.0)
                 denominator = tf + self.k1 * (1.0 - self.b + self.b * (doc_len / self.avg_doc_len))
-                scores[i] += idf_val * (numerator / denominator)
+                scores[i] = scores.get(i, 0.0) + idf_val * (numerator / denominator)
 
-        ranked_indices = sorted(
-            [i for i in range(self.doc_count) if scores[i] > 0.0],
-            key=lambda idx: scores[idx],
-            reverse=True
-        )[:top_k]
+        # The document ordinal preserves the former stable-sort order on ties.
+        ranked_indices = heapq.nsmallest(top_k, scores, key=lambda idx: (-scores[idx], idx))
 
         return [(self.chunks[idx], scores[idx]) for idx in ranked_indices]
 

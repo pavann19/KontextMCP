@@ -3,3 +3,4 @@ artifacts/reports/* -text
 artifacts/reports/historical/production-readiness-image-audit/** -text
 artifacts/reports/historical/production-readiness-dependency-audit/** -text
 artifacts/docker/20261108T*/** -text
+artifacts/improvements/** -text whitespace=cr-at-eol

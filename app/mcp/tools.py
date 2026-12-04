@@ -31,7 +31,8 @@ class MCPToolImplementations:
 
             # Retrieve associated assessments if permitted
             assessments = []
-            if user.clearance_level >= 2:
+            assessments_visible = PermissionManager.can_access_assessment_details(system.department, user)
+            if assessments_visible:
                 for a in system.assessments:
                     assessments.append({
                         "assessment_id": a.assessment_id,
@@ -55,7 +56,8 @@ class MCPToolImplementations:
                 "registration_date": system.registration_date,
                 "last_audit_date": system.last_audit_date,
                 "is_public_registry": system.is_public_registry,
-                "assessments_count": len(system.assessments),
+                "assessments_visible": assessments_visible,
+                "assessments_count": len(assessments) if assessments_visible else None,
                 "assessments": assessments
             }
             return CallToolResult.success(json.dumps(data, indent=2))

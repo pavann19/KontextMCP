@@ -13,6 +13,8 @@ docker compose -f docker/docker-compose.yml -f docker/compose.hardened.yml up -d
 
 These commands are for a fresh, dedicated deployment. Existing unversioned databases require the reviewed adoption procedure in [production design](production-design.md), rehearsed on a copy. Schema verification refuses to silently migrate or adopt user history. The base profile publishes only localhost ports; configure a reviewed TLS/host/network override before any remote exposure. Starting a server does not seed demo enterprise records.
 
+Environment names are restricted to `development`, `test` and `production`; typos and unsupported names fail configuration validation. Corpus reindexing publishes a new snapshot after upload succeeds. Removed or old-generation vectors are excluded from current search but retained in storage; plan storage cleanup separately and preserve an independently recoverable corpus before removing old generations.
+
 ## Readiness fails
 
 Inspect the database/vector service health and sanitized application logs. Check disk space and memory, then run `scripts.migrate_db check` through the application image. A missing revision or schema drift is a release failure: do not switch to schema creation mode in production. Restore dependency availability and confirm readiness before sending business traffic. `/health` alone proves only that the process can respond.
