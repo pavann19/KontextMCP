@@ -1,6 +1,6 @@
 # Resume and interview case study
 
-For the latest measured fixes and their reproduction commands, see the [4 December update](improvements-2026-12-04.md). The PostgreSQL/container case below describes the November snapshot; it has not been rerun on the December source. Hosted CI passed on the initial publication, not on the subsequent local changes.
+For the latest measured fixes and reproduction commands, see the [4 December update](improvements-2026-12-04.md). The detailed case below retains its November measurements. December's hosted workflow also passed the retry/fault case, 39 integration checks and 252 Linux container tests; use its [separate evidence](../artifacts/ci/47312622680/summary.json) for the current code.
 
 ## Positioning
 
@@ -51,6 +51,6 @@ Optional workload bullet:
 
 ## Evidence and limits
 
-Start with the dated December report for current native evidence. The [historical implementation index](../artifacts/reports/implementation_manifest.json) links November's Docker `raw_report`, `postgres-retry-case.json`, `bounded-load.json` and `docker-tests.xml`. The dependency audit records lock digests and scan time. The initial publication workflow passed on `cbbbbe9`; subsequent local edits do not inherit that CI result.
+Start with the dated December report and its retained hosted evidence for current checks. The [historical implementation index](../artifacts/reports/implementation_manifest.json) links November's Docker `raw_report`, `postgres-retry-case.json`, `bounded-load.json` and `docker-tests.xml`. December CI independently validated the updated code; local measurements and hosted workload results retain their separate scopes.
 
 Read [production design](production-design.md) for the invariants and release boundaries, and [operations runbook](operations-runbook.md) for incident/recovery procedures. These artifacts strengthen an interview explanation; they do not substitute for running the tests or operating a real deployment.

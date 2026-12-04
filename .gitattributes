@@ -4,3 +4,8 @@ artifacts/reports/historical/production-readiness-image-audit/** -text
 artifacts/reports/historical/production-readiness-dependency-audit/** -text
 artifacts/docker/20261108T*/** -text
 artifacts/improvements/** -text whitespace=cr-at-eol
+artifacts/ci/** -text whitespace=cr-at-eol
+
+# Keep captured evidence out of source-language statistics and collapse its diffs.
+artifacts/** linguist-generated=true
+data/official/** linguist-vendored=true

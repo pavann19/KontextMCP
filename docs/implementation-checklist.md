@@ -16,7 +16,7 @@ User authorization: implement the README pending items; use suitable project def
 
 ## Follow-up on 4 December 2026
 
-See [measured fixes](improvements-2026-12-04.md) for the latest native regression suite, privacy/authorization fixes and retrieval measurements. Existing reports below describe the November snapshot. Hosted CI passed for the initial publication (`cbbbbe9`); the December source still needs a fresh hosted/Linux run. The latest local Docker engine preflight is blocked.
+See [measured fixes](improvements-2026-12-04.md) for the latest native regression suite, privacy/authorization fixes and retrieval measurements. December hosted CI passed 252 native-equivalent tests, 252 Linux container tests and 39 integration checks; the four-worker workload returned 3,906 valid responses over 60.11 seconds. [Evidence](../artifacts/ci/47312622680/summary.json). Existing reports below describe the November snapshot. The development machine's local Docker engine preflight remains blocked.
 
 ## Historical evidence on 8 November 2026
 

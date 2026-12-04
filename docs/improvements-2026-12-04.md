@@ -48,8 +48,14 @@ Evidence: [index](../artifacts/improvements/20261204/manifest.json), [before](..
 
 The first exploratory full-suite run had one subprocess-startup timing failure and 171 passes. Its raw `pytest-output.txt` and `tests.xml` remain alongside later passing runs; it is not presented as a production defect or silently removed. The final suite is `complete-tests.xml`.
 
+## Hosted verification follow-up
+
+The December [PR workflow](https://github.com/pavann19/KontextMCP/actions/runs/47312622680) passed **252 native-equivalent tests, 252 container tests and 39 integration checks**, with zero failures/skips and successful cleanup. Its source checksum matches the local run. The four-worker fixture workload completed **3,906 requests over 60.11 seconds with zero invalid responses**. Retained [CI evidence](../artifacts/ci/47312622680/summary.json) includes the raw workload samples, test results, retry/fault case and dependency audit. This hosted-runner measurement is not directly comparable to November's local-machine throughput and is not production capacity.
+
+The local evidence directory above remains an immutable record of the earlier local session, including its then-blocked Docker/hosted status. The CI evidence is a separate later validation of the same code.
+
 ## Remaining verification
 
 Fresh app, SDK and bootstrap advisory scans report no known findings for 91, 29 and 4 packages respectively. These do not replace an OS/container scan or establish absence of undisclosed vulnerabilities. The November container finding counts remain historical.
 
-The [current Docker preflight](../artifacts/improvements/20261204/docker-preflight.json) is blocked: the local Linux engine endpoint is unavailable. No disposable validation stack was started. The original [hosted workflow succeeded](https://github.com/pavann19/KontextMCP/actions/runs/42503244610) on `cbbbbe9`; these December changes are local and still require a fresh Linux/container/hosted run. Desktop invocation, live Langfuse ingestion, independent legal review, external anchor custody and long-duration production operation remain separate gaps.
+The [local Docker preflight](../artifacts/improvements/20261204/docker-preflight.json) remains blocked because the development machine's engine endpoint is unavailable; no local validation stack was started. The hosted workflow above completed its own disposable stack successfully. Desktop invocation, live Langfuse ingestion, independent legal review, external anchor custody, a fresh OS-image scan and long-duration production operation remain separate gaps.

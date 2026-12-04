@@ -8,6 +8,8 @@ This repository is a local engineering demo. Independent legal accuracy, general
 
 **Latest native validation: 252 passed, zero failures and zero skips.** Source inputs were unchanged during the test run. [Evidence index](artifacts/improvements/20261204/manifest.json), [test output](artifacts/improvements/20261204/complete-test-output.txt).
 
+**Hosted Linux validation also passed:** 252 native-equivalent tests, 252 container tests and 39 integration checks, with zero failures/skips and successful disposable-stack cleanup. The recorded four-worker CI workload completed **3,906 requests over 60.11 seconds with zero invalid responses**. The CI source checksum matches the local native run. [Hosted run](https://github.com/pavann19/KontextMCP/actions/runs/47312622680), [retained CI evidence](artifacts/ci/47312622680/summary.json). This is a bounded fixture workload on a hosted runner, not production capacity or a direct performance comparison with November's local-machine results.
+
 | Measured check | Before | After |
 | --- | --- | --- |
 | Complete redaction of repeated obfuscated emails | 1/19 cases | **19/19 cases** |
@@ -20,7 +22,7 @@ The BM25 comparison uses 56 chunks and 225 queries per round across five alterna
 
 Fixed complete-span PII redaction, cross-call pseudonym collisions, encoded instructions in retrieved documents, stale vector results after corpus replacement, cross-department assessment disclosure, malformed RPC values and environment-name bypasses. Trace reads now stop after enough owner-matching records instead of loading the whole history. Public registry access no longer grants internal assessment access; a withheld assessment count is `null`, with `assessments_visible=false`.
 
-The dated [improvement report](docs/improvements-2026-12-04.md) records controlled before/after measurements and regression results. Earlier artifacts below remain historical snapshots. The latest local Docker preflight is blocked because its engine endpoint is unavailable; November's container results do not validate these December changes. The initial publication's [hosted workflow passed](https://github.com/pavann19/KontextMCP/actions/runs/42503244610); that run covers commit `cbbbbe9`, not this update.
+The dated [improvement report](docs/improvements-2026-12-04.md) records controlled before/after measurements and regression results. Local Docker remains unavailable on the development machine; the hosted run above supplies fresh Linux/container validation for the December code. November artifacts below remain historical snapshots.
 
 ## Historical verification — 8 November 2026
 
@@ -30,7 +32,7 @@ Start with the [resume/interview case study](docs/resume-case-study.md), [produc
 
 Image hardening reduced reported high-severity findings from **4 to 0** in local Docker Scout scans. The final scan has **0 critical/high, 1 medium and 50 low findings**, with no available fixes reported; residual findings remain a deployment-review gate. Python app, SDK and packaging-bootstrap advisory scans pass. Runtime pip is removed after build-time compatibility checks. [Image audit](artifacts/reports/container_image_audit.json).
 
-The following table describes the November validation snapshot. See the dated December improvement report for current native checks and the outstanding container rerun.
+The following table describes the November validation snapshot. Use the December results above for current native and hosted container checks.
 
 | Area | Status | Verified evidence |
 | --- | --- | --- |
@@ -113,8 +115,8 @@ The earlier twelve reports are retained under `legacy_unverified` because some f
 | Official sources | **IMPLEMENTED / snapshot PASS**: 113 articles and 13 annexes per language, original HTML hashes and exact reparse checks. [Comparison](artifacts/reports/official_source_comparison.json). | Curated text is **not equivalent** to the official text. Human legal review remains external. Select `CORPUS_VARIANT=official` after importing. |
 | Frozen evaluation questions | **MEASURED**: 24 previously inspected questions, no fixed-benchmark overlap, 24 source-verified answers; expected article returned in 83.3%. [December regression](artifacts/improvements/20261204/fixed-question-regression.json). | This is no longer a fresh holdout; expectations lack independent review. An 8-case model entailment calibration scored 50%; it is unsuitable as a sole legal validator. [Calibration](artifacts/reports/entailment_calibration.json). |
 | MCP clients | **IMPLEMENTED / tested**: stateless HTTP `/mcp`, real SDK stdio/HTTP tests, [Inspector CLI PASS](artifacts/reports/inspector_validation.json), VS Code workspace configuration. | Actual desktop UI invocation remains blocked by unreliable native-dialog input targeting. [Attempt](artifacts/reports/desktop_mcp_validation.json). |
-| Deployment operations | **IMPLEMENTED**: hardened local Docker, readiness, private metrics, fixture backup/restore, database/vector outage recovery and bounded mixed-load runner. | November's locked image passed 39 integration checks and 172 Linux tests. December's Docker preflight is blocked; a new container run is required. No cloud, production capacity or long-duration soak claim. |
-| Production design and release | **IMPLEMENTED / locally tested**: explicit migrations and drift checks, fail-closed configuration, bounded admission, query-free access records, deployment/incident runbook and locked dependency audit. [Design](docs/production-design.md). | Hosted CI passed for `cbbbbe9` only. December CI/container checks, TLS/ingress, independent backups/keys, OS-image scanning, production soak and release operation require fresh evidence. |
+| Deployment operations | **IMPLEMENTED / hosted fixture PASS**: hardened Docker, readiness, private metrics, fixture backup/restore, dependency recovery and bounded mixed-load runner. December CI passed 39 integration checks and 252 Linux container tests. | Local Docker remains unavailable. Hosted fixtures do not establish cloud deployment, production capacity or long-duration operation. |
+| Production design and release | **IMPLEMENTED / tested**: explicit migrations and drift checks, fail-closed configuration, bounded admission, query-free access records, deployment/incident runbook and locked dependency audit. [Design](docs/production-design.md). | December hosted validation passed. TLS/ingress, independent backups/keys, a fresh OS-image advisory scan, production soak and release operation still require separate evidence. |
 | Atomic audit delivery | **IMPLEMENTED / tests PASS**: assessment and outbox intent commit together; retries deduplicate file delivery and repair SQL mirror after interruption. | Operate and monitor the dispatcher; file/SQL delivery is eventual. |
 | External audit anchors | **IMPLEMENTED / fixture tests PASS**: Ed25519 signed exports, independently pinned public-key verification and tamper checks. | Operator must retain keys and anchors outside application custody. |
 | Expanded defenses | **MEASURED**: 120 generated attacks, 24 benign controls, 40 email cases; no unexpected writes or known private-marker leaks. [Results](artifacts/reports/expanded_defense_evaluation.json). | Guard block rate was 90%; finite cases do not establish universal resistance or arbitrary PII detection. |
